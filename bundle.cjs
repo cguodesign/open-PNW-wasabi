@@ -1,0 +1,27 @@
+const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path')
+const {buildSync}=require('esbuild')
+const keys=vm.runInNewContext(fs.readFileSync('catalog.js','utf8')+';designs.map(d=>d.key)')
+if(keys.some(k=>!/^[a-z0-9]+$/i.test(k)))throw Error('Invalid model key')
+buildSync({entryPoints:['App.jsx'],bundle:true,minify:true,jsx:'automatic',outfile:'app.js',define:{'process.env.NODE_ENV':'"production"'},legalComments:'inline'})
+const notices=new Map()
+for(const [dir,entry] of Object.entries(require('./package-lock.json').packages)){
+ if(!dir||entry.dev)continue
+ const name=dir.slice('node_modules/'.length)
+ const file=fs.readdirSync(dir).find(f=>/^license/i.test(f))
+ const fallback=name.startsWith('@radix-ui/')?'@radix-ui/react-select':'react-remove-scroll'
+ const license=fs.readFileSync(file?dir+'/'+file:'node_modules/'+fallback+'/LICENSE','utf8')
+ notices.set(license,[...(notices.get(license)||[]),name])
+}
+fs.writeFileSync('NOTICES.txt',[...notices].map(([text,names])=>names.join(', ')+'\n'+text).join('\n'))
+// Never recursively copy the workspace, source portal or CAD directories.
+const files=['index.html','app.js','config.js','catalog.js','viewer.js','leaf.svg','valley.webp','style.css','NOTICES.txt','LICENSE',
+ ...keys.flatMap(k=>['cad/'+k+'.js','cad/'+k+'.step','bom/'+k+'.csv'])]
+fs.rmSync('dist',{recursive:true,force:true})
+for(const f of files){
+ fs.mkdirSync(path.dirname('dist/'+f),{recursive:true})
+ fs.copyFileSync(f,'dist/'+f)
+}
+fs.writeFileSync('dist/index.html',fs.readFileSync('index.html','utf8').replace('<link rel="stylesheet" href="controls.css">',''))
+fs.writeFileSync('dist/style.css',fs.readFileSync('style.css','utf8')+'\n'+fs.readFileSync('controls.css','utf8'))
+fs.writeFileSync('dist/.nojekyll','')
+console.log('dist ready:',keys.length,'models')

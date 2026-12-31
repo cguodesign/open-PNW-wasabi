@@ -1,0 +1,43 @@
+﻿id,category,item,qty,unit,USD,basis,url,as_of,item_ja,item_en,unit_ja,unit_en,category_ja,category_en
+W01,框架,本地 SPF 2×4 含选料,1,份,18.98,E,https://www.homedepot.com/b/Lumber-Composites-Dimensional-Lumber/2x4/8-ft/4-in/N-5yc1vZc3tcZ1z0ywxvZ1z1rkiqZ1z1rkql,2026-12-27,選別済みSPF 2×4材,Selected SPF 2×4 lumber,式,lots,フレーム,Frame
+W02,框架,户外装配螺钉,1,份,6.00,E,https://www.homedepot.com/b/Hardware-Fasteners-Screws-Deck-Screws-Wood-Deck-Screws/DECKMATE/Exterior/3-in/N-5yc1vZ2fkpe61ZrkzZ1z0sg13Z1z17e31,2026-12-27,屋外用ビス,Exterior screws,式,lots,フレーム,Frame
+W03,框架,承梁托块穿栓与垫片,8,组,8.00,E,,2026-12-27,梁受けボルト・座金,Beam support bolts and washers,組,sets,フレーム,Frame
+W04,框架,端面及外露木材保护,1,份,4.40,E,https://www.homedepot.com/p/340186314,2026-12-27,木口・露出部用保護塗料,End grain and exterior wood sealer,式,lots,フレーム,Frame
+W05,框架,离地隔潮脚座与固定片,4,组,5.00,E,,2026-12-27,防湿脚・固定板,Raised moisture barrier feet and plates,組,sets,フレーム,Frame
+F08,框架,隔离条及限位,1,份,3.00,E,,2026-12-27,絶縁材・ストッパー,Spacers and stops,式,lots,フレーム,Frame
+F09,防护,SG41 衬片和 M4 紧固,4,套,6.00,E,,2026-12-27,SG41ライナー・M4金具,SG41 liners and M4 fasteners,セット,sets,防護,Protection
+F11,防护,SG41 半壳耗材,8,件,6.40,E,https://sinxpower.en.made-in-china.com/product-group/oeBTGZphEDWb/ASA-filament-catalog-1.html,2026-12-27,SG41半割シェル用材料,SG41 half-shell filament,個,pcs,防護,Protection
+R01,顶棚,坡座和板夹、热胀密封,1,套,15.15,E,https://www.homedepot.com/b/Lumber-Composites/2x6/8-ft/N-5yc1vZbqpgZ1z0ywy6Z1z1rkql,2026-12-27,勾配台・板押さえ・伸縮シール,"Roof wedges, clips and expansion seals",セット,sets,屋根,Roof
+R02,顶棚,UV 乳白 PC 一片,1,片,22.00,E,https://www.made-in-china.com/video-channel/wozetj_gBWxNFiJHkRf_Polycarbonate-Sheet-Twin-Wall-Plastic-Sheet-for-Floor.html,2026-12-27,耐UV乳白ポリカ板,UV-resistant opal polycarbonate sheet,枚,pcs,屋根,Roof
+R03,顶棚,后檐槽、托件及落水,1,套,14.00,E,https://www.made-in-china.com/showroom/sddmjc,2026-12-27,背面雨どい・支持金具・縦どい,"Rear gutter, brackets and downpipe",セット,sets,屋根,Roof
+N01,防护,耐候网及封边料,5,延米,7.50,E,https://www.made-in-china.com/price/prodetail_Insect-Net_iaNYmCJxmgrR.html,2026-12-27,耐候ネット・縁材,Weatherproof mesh and edging,m,m,防護,Protection
+N02,防护,前卷杆和扣带,1,套,6.00,E,,2026-12-27,前面巻き棒・ベルト,Front roller and straps,セット,sets,防護,Protection
+N03,防护,包边夹、封条与分体穿管套,1,包,10.00,E,,2026-12-27,縁クリップ・シール・割りブッシュ,"Edge clips, seals and split grommets",袋,packs,防護,Protection
+M01,监测,户外干盒、穿线密封和线束,1,套,10.80,E,https://wzamuer.en.made-in-china.com/product-group/ieItFrXwLDkl/AG-Series-1.html,2026-12-27,屋外防水箱・ケーブルグランド・配線,"Outdoor dry box, glands and wiring",セット,sets,計測,Sensors
+M02,监测,SHT40 温湿度模块,1,件,5.36,T,https://www.adafruit.com/product/4885,2026-12-27,SHT40温湿度モジュール,SHT40 temperature and humidity module,個,pcs,計測,Sensors
+M03,监测,XIAO ESP32C3,1,件,4.90,Q,https://www.seeedstudio.com/Seeed-XIAO-ESP32C3-p-5431.html,2026-12-27,XIAO ESP32C3,XIAO ESP32C3,個,pcs,計測,Sensors
+M04,监测,DS18B20 封装探头,6,件,21.42,S,https://www.dfrobot.com.cn/goods-726.html,2026-12-27,DS18B20 封止プローブ,Sealed DS18B20 probe,個,pcs,計測,Sensors
+M05,监测,底板、时钟、存储、提示及低压接口,1,套,12.00,E,https://shop.m5stack.com/products/real-time-clock-rtc-unit-hym8563,2026-12-27,基板・時計・記録・通知・低電圧端子,"Baseboard, clock, storage, alerts and low-voltage I/O",セット,sets,計測,Sensors
+M06,监测,通风防溅罩及支架,1,套,8.00,E,,2026-12-27,通気式防滴カバー・取付台,Vented splash guard and bracket,セット,sets,計測,Sensors
+M07,监测,监测电池盒、升压及保护,1,套,12.00,E,https://www.adafruit.com/product/771,2026-12-27,計測用電池箱・昇圧器・保護回路,"Monitor battery box, boost converter and protection",セット,sets,計測,Sensors
+I01,防护,盆号、巡检瓦、镜及线夹,1,包,8.00,E,,2026-12-27,鉢札・点検板・鏡・配線クリップ,"Pot labels, inspection tiles, mirror and cable clips",袋,packs,防護,Protection
+S01,水路与供电,独立黑色排水碟,2,件,7.36,Q,https://www.gardensupplyguys.com/products/gro-pro-heavy-duty-black-plant-saucer-16,2026-12-27,独立式黒色鉢皿,Individual black saucer,個,pcs,配管・電源,Plumbing & power
+S03,水路与供电,排水尾管与防溅口,2,套,8.00,E,,2026-12-27,排水末端管・飛散防止口,Drain tailpipe and splash outlet,セット,sets,配管・電源,Plumbing & power
+S04,水路与供电,小型废液箱与盖,2,套,6.32,Q,https://www.homedepot.com/p/203120094,2026-12-27,小型廃液槽・ふた,Small waste tank and lid,セット,sets,配管・電源,Plumbing & power
+W06,框架,托梁顶部丁基胶带,1,份,4.78,E,https://www.dunnlumber.com/trex-protect-joist-tape-butyl-1-5-8-inches-x-50-feet-0033-txtpjt.html,2026-12-27,根太用ブチルテープ,Butyl tape for joists,式,lots,フレーム,Frame
+S06,水路与供电,独立架高栅格,2,件,7.00,Q,https://www.gardensupplyguys.com/products/gro-pro-nx-level-plant-pot-elevator-13,2026-12-27,独立式かさ上げ格子,Raised individual grate,個,pcs,配管・電源,Plumbing & power
+H01,水路与供电,独立根桶及遮光套,2,套,14.00,E,https://www.lowes.com/pd/United-Solutions-2-Gallon-s-Food-grade-Plastic-General-Bucket/1000462837,2026-12-27,独立根槽・遮光カバー,Individual root bucket and shade cover,セット,sets,配管・電源,Plumbing & power
+H02,水路与供电,陶粒与独立挡根网,2,套,24.00,E,https://growershouse.com/products/mother-earth-hydroton-original-50-l,2026-12-27,発泡粘土・根止め網,Expanded clay and root mesh,セット,sets,配管・電源,Plumbing & power
+H03,水路与供电,主回流、接头及支夹,2,套,28.00,E,,2026-12-27,戻り管・継手・クランプ,"Return line, fittings and clamps",セット,sets,配管・電源,Plumbing & power
+H04,水路与供电,独立高位溢流,2,套,16.00,E,,2026-12-27,独立高水位オーバーフロー,Separate high-level overflow,セット,sets,配管・電源,Plumbing & power
+H05,水路与供电,限流与供液管组,2,套,24.00,E,,2026-12-27,流量制限器・給液管,Flow restrictor and supply tubing,セット,sets,配管・電源,Plumbing & power
+H06,水路与供电,接漏盘及垫座,2,套,44.00,E,,2026-12-27,漏水受け皿・台座,Leak tray and support,セット,sets,配管・電源,Plumbing & power
+H07,水路与供电,遮光循环箱及盖,2,套,36.00,E,https://www.webstaurantstore.com/choice-18-x-12-x-6-white-polyethylene-food-storage-box/999PEFB12186.html,2026-12-27,遮光循環槽・ふた,Opaque circulation tank and lid,セット,sets,配管・電源,Plumbing & power
+H08,水路与供电,低扬程无刷泵,2,套,48.00,E,https://www.topsflo.com/special-pumps/fda-hot-water-pump.html,2026-12-27,低揚程ブラシレスポンプ,Low-head brushless pump,セット,sets,配管・電源,Plumbing & power
+H09,水路与供电,备用增氧及止回,2,套,76.00,E,https://www.aquariumcoop.com/products/aquarium-co-op-air-pump?variant=40428791889989,2026-12-27,予備曝気・逆止弁,Backup aeration and check valve,セット,sets,配管・電源,Plumbing & power
+H10,水路与供电,非接触低液位,2,件,22.80,T,https://www.dfrobot.com/product-1493.html,2026-12-27,非接触低水位センサー,Non-contact low-level sensor,個,pcs,配管・電源,Plumbing & power
+H11,水路与供电,两点独立高位,2,套,40.00,E,,2026-12-27,独立高水位センサー2点,Two independent high-level sensors,セット,sets,配管・電源,Plumbing & power
+H12,水路与供电,回流计量与检漏,2,套,44.00,E,,2026-12-27,戻り流量計・漏水検知器,Return flow meter and leak detector,セット,sets,配管・電源,Plumbing & power
+H13,水路与供电,独立供电与锁停,2,套,90.00,E,,2026-12-27,独立電源・停止保持回路,Independent power and shutdown latch,セット,sets,配管・電源,Plumbing & power
+H14,水路与供电,水温采集与护套,2,套,36.00,E,,2026-12-27,水温センサー・保護管,Water temperature sensor and sleeve,セット,sets,配管・電源,Plumbing & power
+P01,防护,后网可拆过管条,1,套,10.00,E,,2026-12-27,背面ネット用着脱式配管帯,Removable rear mesh pipe strip,セット,sets,防護,Protection

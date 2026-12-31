@@ -1,0 +1,323 @@
+import Picker from './Select.jsx'
+import parts from './parts.json'
+import strings from "./translations.json"
+import {useContext,createContext,useEffect,useState,useRef} from 'react'
+import {createRoot} from 'react-dom/client'
+
+const tabs={home:'首页',iot:'IoT',pod:'设计与物料',compare:'版本对比',research:'研究资料',plants:'种苗采购',feedback:'参与反馈'}
+const Language=createContext('zh')
+const translate=lang=>key=>strings[key]?.[lang]||key
+const useT=()=>translate(useContext(Language))
+const words=(...xs)=>xs.flat().flatMap(x=>[x,strings[x]?.en,strings[x]?.ja]).join(' ')
+const modes=['土培','水培']
+const grades={Q:'网页标价',T:'阶梯价',S:'检索摘要',E:'工程预留'}
+const groups=[...new Set(designs.flatMap(d=>d.rows.map(r=>r.category)))]
+const palette=['#366a50','#bc874f','#739a65','#488993','#a3b978','#6c8298']
+const total=rows=>rows.reduce((sum,r)=>sum+Math.round(+r.USD*100),0)/100
+const usd=n=>'$'+n.toFixed(2)
+const matches=(q,...fields)=>q.trim().toLowerCase().split(/\s+/).every(w=>words(...fields).toLowerCase().includes(w))
+const link=(view,d)=>'#'+view+'/'+d.key
+function getRoute(){
+ const [page,key]=location.hash.slice(1).split('?')[0].split('/')
+ return [Object.hasOwn(tabs,page)?page:'home',designs.find(d=>d.key===key)||designs[0]]
+}
+function Model({d,mini=false,focus,isolate}){
+ const t=useT()
+ const ref=useRef(),controller=useRef()
+ const [failed,setFailed]=useState(false)
+ useEffect(()=>{
+  let live=true
+  viewer(ref.current,d.key,!mini,isolate).then(api=>{
+   if(!live)return api?.dispose()
+   controller.current=api
+   api?.mark?.(focus)
+  }).catch(()=>live&&setFailed(true))
+  return ()=>{live=false;controller.current?.dispose()}
+ },[d.key,mini,isolate])
+ useEffect(()=>controller.current?.mark?.(focus),[focus])
+ return <div className={mini?'mini':'stage'}>
+  <canvas ref={ref} aria-label={t(d.name)+' 3D '+t('模型')} tabIndex={mini?-1:0}/>
+  {failed&&<span>{t('预览不可用')}</span>}
+  {!mini&&<><small>{t('拖动旋转')} · 3D</small><div className="tools">
+   {['minus','plus','reset'].map((a,i)=><button key={a} data-action={a} aria-label={t(['缩小','放大','复位'][i])}>{['−','＋','↺'][i]}</button>)}
+  </div></>}
+ </div>
+}
+function Download({file,children,...props}){
+ const url=typeof embeddedFile==='function'?embeddedFile(file):file
+ return <a key={file} {...props} href={url} download={file.split('/').pop()}>{children}</a>
+}
+function Sidebar({d,choose,shown,clear}){
+ const t=useT(),langLabel={zh:'套',en:'designs',ja:'件'}[useContext(Language)]
+ return <aside>
+  <div id="familySwitch" role="group" aria-label={t('种植方式')}>{modes.map((mode,i)=><button key={mode} id={i?'hydroChoice':'soilChoice'} aria-pressed={mode===d.mode} onClick={()=>choose(shown.find(x=>x.mode===mode)||designs.find(x=>x.mode===mode))}>
+   <svg viewBox="0 0 24 24"><path d={i?'M12 2c-2 4-7 8-7 12a7 7 0 0 0 14 0c0-4-5-8-7-12Z M9 14q0 3 3 3':'M12 14v-2C12 7 15 4 21 4c0 5-3 8-9 8M12 13C12 9 9 6 3 6c0 5 3 7 9 7M5 16h14l-2 5H7z'}/></svg>{t(mode)}
+  </button>)}</div>
+  <div className="row"><h2>{t('设计版本')}</h2><small>{shown.length} / {designs.length} {langLabel}</small></div>
+  <div id="versions">{shown.filter(x=>x.mode===d.mode).sort((a,b)=>+b.v- +a.v).map(x=><button key={x.key} aria-pressed={x===d} onClick={()=>choose(x)}>
+   <Model d={x} mini/><span><b>{t(x.name)}</b><small>v{x.v} · {x.rows.length} {t('项')}</small></span>
+  </button>)}</div>
+  {shown.length!==designs.length&&<button className="clear" onClick={clear}>{t('清除筛选')}</button>}
+  <section className="sidefoot"><h3>{t('当前版本')} · v{d.v}</h3>
+   <Download file={'cad/'+d.key+'.step'}>{t('整机')} STEP ↓</Download><Download file={'bom/'+d.key+'.csv'}>{t('物料清单')} CSV ↓</Download>
+   <a href={link('feedback',d)}>{t('反馈此设计')} ↗</a><p>{t('太平洋西北地区')}<br/>{t('山葵庭院种植项目')}</p>
+  </section>
+ </aside>
+}
+function Summary({d,part,setPart,focus}){
+ const t=useT()
+ const sums=groups.map(g=>total(d.rows.filter(r=>r.category===g)))
+ return <section className="summary">
+  <Model key={d.key} d={d} focus={focus}/>
+  <div className="figures"><div className="row"><div><small>{t('材料估算 / 台 · USD')}</small><strong>{usd(total(d.rows))}</strong></div>
+   <div className="asideprice"><small>{t('待询价 · 工程预留')}</small><b>{usd(total(d.rows.filter(r=>r.basis==='E')))}</b></div></div>
+   <div id="strip">{sums.map((n,i)=>n>0?<span key={i} style={{flex:n,background:palette[i]}}/>:null)}</div>
+   <div id="groups">{groups.map((g,i)=>sums[i]>0?<button key={g} aria-pressed={part===g} onClick={()=>setPart(part===g?'':g)}><i style={{background:palette[i]}}/>{t(g)}<b>{usd(sums[i])}</b></button>:null)}</div>
+   <p>{t(d.note)}</p>
+  </div>
+ </section>
+}
+function Materials({d,rows}){
+ const t=useT()
+ const storage='wasabi-shopping-'+d.key
+ const [bought,setBought]=useState(()=>{try{return new Set(JSON.parse(localStorage.getItem(storage)||'[]'))}catch{return new Set()}})
+ function toggle(id){
+  const next=new Set(bought)
+  if(next.has(id))next.delete(id);else next.add(id)
+  setBought(next)
+  try{localStorage.setItem(storage,JSON.stringify([...next]))}catch{}
+ }
+ return <>
+ <div className="row toolbar"><h2>{t('物料清单')}</h2><small>{t('已购')} {rows.filter(r=>bought.has(r.id)).length} / {rows.length} {t('项')} · {t('筛选合计')} {usd(total(rows))}</small></div>
+ <div className="scroll materials"><table><thead><tr>{['已购','编号','部件','用量','小计 USD','价格依据','采购'].map(k=><th key={k}>{t(k)}</th>)}</tr></thead>
+ <tbody>{rows.map(r=><tr key={r.id}><td><input type="checkbox" checked={bought.has(r.id)} aria-label={t('已购')+' '+r.id} onChange={()=>toggle(r.id)}/></td><td>{r.id}<small>{t(r.category)}</small></td>
+ <td><b>{t(r.item)}</b></td><td>{r.qty} {r.unit==='条'?t('根'):t(r.unit)}</td><td>{usd(+r.USD)}</td><td className={r.basis==='E'?'est':''}>{t(grades[r.basis])}<small>{r.as_of}</small></td>
+ <td><a href={r.url||'https://www.google.com/search?q='+encodeURIComponent(t(r.item))} target="_blank" rel="noreferrer">{t(!r.url?'搜索材料':r.basis==='E'?'询价参考':'供应商')} ↗</a></td></tr>)}</tbody></table></div>
+ <p>{t('按各版本原采购批量折算，含已购项。价格为历史记录，税运、最低起购量与库存需复核。勾选仅保存在此浏览器。')}</p>
+ </>
+}
+function Compare({d}){
+ const t=useT()
+ const [key,setKey]=useState(designs.find(x=>x!==d&&x.mode===d.mode).key)
+ const base=key===d.key?designs.find(x=>x!==d):byKey[key]
+ return <>
+ <h1>{t('版本对比')}</h1>
+ <div className="pair">{[base,d].map((x,i)=><section key={i}>
+  <div className="row"><small>{t(i?'当前':'对比基准')} · {t(x.mode)}</small><b>{usd(total(x.rows))}</b></div>
+  <Picker aria-label={t(i?'当前':'对比基准')} value={x.key} onValueChange={next=>i?location.hash=link('compare',byKey[next]):setKey(next)}>
+   {designs.filter(other=>other!==(i?base:d)).map(other=><option key={other.key} value={other.key}>{t(other.name)} · v{other.v}</option>)}
+  </Picker>
+  <Model key={x.key} d={x}/><p>{t(x.note)}</p>
+  <div className="fileLinks"><Download file={'cad/'+x.key+'.step'}>{t('整机')} STEP ↓</Download><Download file={'bom/'+x.key+'.csv'}>{t('清单')} CSV ↓</Download></div>
+ </section>)}</div>
+ <div className="scroll"><table><thead><tr><th>{t('部件')}</th><th>{t('基准')} USD</th><th>{t('当前')} USD</th><th>{t('当前')} − {t('基准')}</th></tr></thead><tbody>
+ {[...groups,'合计'].map(g=>{
+ const [a,b]=[base,d].map(x=>total(x.rows.filter(r=>g==='合计'||r.category===g)))
+ return <tr key={g}><td>{t(g)}</td><td>{usd(a)}</td><td>{usd(b)}</td><td>{b>a?'+':''}{(b-a).toFixed(2)}</td></tr>
+ })}</tbody></table></div><p>{t('按原清单材料分组对照，采购规模和核价日期可能不同。未列部件按零计。')}</p></>
+}
+function Research(){
+ const t=useT()
+ const [q,search]=useState(''),[topic,pick]=useState(''),[type,filter]=useState('')
+ const rows=refs.filter(r=>(!topic||r.topics.includes(topic))&&(!type||r.type===type)&&matches(q,...Object.values(r)))
+ return <>
+ <div className="titlebar"><h1>{t('研究资料')}</h1><small>{rows.length} / {refs.length} {t('条')}</small></div>
+ <p id="notes">{t('仅收录书目信息和项目阅读提示。点击题名访问来源，本站不存储原文。')}</p>
+ <div className="tools"><input type="search" placeholder={t('搜索标题、作者或编号')} aria-label={t('搜索研究')} value={q} onChange={e=>search(e.target.value)}/>
+ <Picker aria-label={t('来源类型')} value={type} onValueChange={next=>filter(next)}><option value="">{t('全部来源类型')}</option>{[...new Set(refs.map(r=>r.type))].map(k=><option key={k} value={k}>{t(k)}</option>)}</Picker></div>
+ <div className="tools toolbar">{['',...new Set(refs.flatMap(r=>r.topics))].map(k=><button key={k} className={topic===k?'action':''} onClick={()=>pick(k)}>{t(k||'全部主题')}</button>)}</div>
+ {!rows.length&&<p>{t('没有匹配的资料，请放宽筛选条件。')}</p>}
+ {rows.map(r=><article key={r.id}><small>{r.id}　/　{t(r.type)}　/　{r.published}</small><h2><a href={r.url} target="_blank" rel="noreferrer">{r.title} ↗</a></h2><p>{r.author}</p><div>{t(r.evidence)}</div></article>)}
+ </>
+}
+function Feedback({d}){
+ const t=useT()
+ const [draft,edit]=useState(null)
+ const body=draft??['['+t(d.name)+' v'+d.v+']','',t('部件或研究编号：'),t('问题与建议：'),t('参考链接：')].join('\n')
+ const [status,update]=useState('')
+ const field=useRef()
+ const title=encodeURIComponent(body.split('\n')[0]),text=encodeURIComponent(body)
+ async function copy(){
+  try{await navigator.clipboard.writeText(body);update('已复制')}catch{field.current.select();update('请手动复制选中的内容')}
+ }
+ return <><h1>{t('参与反馈')}</h1><p id="notes">{t('欢迎补充研究、报告设计问题或分享试种记录。提交前请移除个人信息。')}</p>
+ <textarea ref={field} rows="10" aria-label={t('反馈内容')} value={body} onChange={e=>edit(e.target.value)}/>
+ <div className="tools toolbar"><button className="action" onClick={copy}>{t('复制反馈')}</button>
+ <a href={'mailto:'+contact.email+'?subject='+title+'&body='+text}>{t('邮件草稿')} ↗</a>
+ {contact.repo&&<a target="_blank" rel="noreferrer" href={contact.repo+'/issues/new?title='+title+'&body='+text}>GitHub Issue ↗</a>}</div>
+ <p role="status">{t(status)}</p>{!contact.email&&<p>{t('公开邮箱待配置，邮件草稿需自行填写收件人。')}</p>}</>
+}
+function Plants(){
+ const t=useT()
+ return <><h1>{t('种苗采购')}</h1><p id="notes">{t('选择活苗，不要误购食用根茎或粉末。种苗不计入设备预算。购买前请核对库存、配送范围和发货季节。')}</p>
+ {[
+  ['Oregon Coast Wasabi','俄勒冈州 · 山葵种苗','https://www.thewasabistore.com/shop/wasabi-plantlet'],
+  ['Half Moon Bay Wasabi','加利福尼亚州 · 山葵活苗','https://hmbwasabi.com/products/wasabi-plant-starts']
+ ].map(([name,region,url])=><article key={url}><small>{t(region)}</small><h2>{name}</h2><a href={url} target="_blank" rel="noreferrer">{t('查看种苗')} ↗</a></article>)}</>
+}
+const byKey=Object.fromEntries(designs.map(d=>[d.key,d]))
+const inventory=new Map()
+for(const d of designs)for(const r of d.rows){
+ const k=r.id+'·'+r.item
+ if(!inventory.has(k))inventory.set(k,{...r,k,entries:[]})
+ inventory.get(k).entries.push({d,r,mesh:parts.mesh[d.key].includes(r.id)})
+}
+const allParts=[...inventory.values()]
+for(const p of allParts){
+ p.preview=p.entries.find(e=>e.mesh)
+ p.pairs=parts.pairs.filter(([a,b,ids])=>ids.includes(p.id)&&[a,b].every(k=>p.entries.some(e=>e.d.key===k)))
+ p.iot=/^M|^H(08|09|10|11|12|13|14)$/.test(p.id)
+ p.status=p.preview?'待验证':'设计中'
+}
+const featured=['S02','M06','W01','H07','R03','M01','S06','F15','H01','M02','S01','R02']
+const rank=p=>p.preview?(featured.includes(p.id)?featured.indexOf(p.id):20):30
+allParts.sort((a,b)=>rank(a)-rank(b)||b.entries.length-a.entries.length)
+const every=allParts.filter(p=>p.entries.length===designs.length)
+function Badge({state}){
+ const t=useT()
+ return <span className="state" data-state={['设计中','待验证','已完成','未开始'].indexOf(state)}>{t(state)}</span>
+}
+function PartImage({p,entry,mini}){
+ const t=useT()
+ return entry?.mesh?<Model key={entry.d.key+p.k} d={entry.d} mini={mini} isolate={p.id}/>:
+ <div className="symbol"><svg viewBox="0 0 100 80" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round"><path d={[
+ 'M16 72V20L55 6L85 19V70M16 20L46 34L85 19M46 34V78M16 48L46 62L85 48',
+ 'M7 39L47 12L93 29L54 56ZM7 39V46L54 64L93 37V29M54 56V64',
+ 'M50 5L82 16V39Q82 59 50 76Q18 59 18 39V16ZM34 38L47 51L67 27',
+ 'M24 15H76V65H24ZM37 28H63V52H37ZM14 26H24M14 40H24M14 54H24M76 26H86M76 40H86M76 54H86M39 5V15M60 5V15M39 65V75M60 65V75',
+ 'M14 18H86V30H14ZM20 30L28 68H72L80 30M35 40L39 59M65 40L61 59',
+ 'M49 5Q20 40 24 53A26 26 0 0 0 75 53Q79 40 49 5ZM34 48Q34 60 46 63'
+ ][groups.indexOf(p.category)]}/></svg><small>{t('分类示意')}</small></div>
+}
+function PartDetail({p,close,openRow,entry:initial}){
+ const t=useT(),ref=useRef()
+ const [entry,pick]=useState(initial||p.preview||p.entries[0])
+ const {d,r,mesh}=entry
+ useEffect(()=>{const dialog=ref.current;dialog.showModal();return ()=>dialog.close()},[])
+ return <dialog className="partDetail" ref={ref} onCancel={close} aria-labelledby="partTitle">
+ <div className="row"><small>{p.id}　/　{t(p.category)}</small><button className="close" aria-label={t('关闭')} onClick={close}>×</button></div>
+ <h2 id="partTitle">{t(p.item)}</h2>
+ <div className="detailCols"><div className="partVisual"><PartImage p={p} entry={entry}/></div>
+ <div><Picker aria-label={t('设计版本')} value={d.key} onValueChange={next=>pick(p.entries.find(x=>x.d.key===next))}>{p.entries.map(({d})=><option key={d.key} value={d.key}>v{d.v} · {t(d.name)}</option>)}</Picker>
+ <p><Badge state={mesh?'待验证':'设计中'}/> {t(mesh?'模型为装配示意，尺寸与安装仍待验证。':'清单已列出，暂无独立几何。')}</p>
+ <div className="row"><b>{r.qty} {r.unit==='条'?t('根'):t(r.unit)}</b><b>{usd(+r.USD)} · {t(grades[r.basis])}</b></div>
+ <p>{t('价格依据')} · {r.as_of}</p>
+ <div className="fileLinks"><Download file={'cad/'+d.key+'.step'}>{t('整机')} STEP ↓</Download><Download file={'bom/'+d.key+'.csv'}>{t('清单')} CSV ↓</Download></div>
+ <button className="black" onClick={()=>openRow(d,r)}>{t('在整机中查看')} ↗</button>
+ <a href={r.url||'https://www.google.com/search?q='+encodeURIComponent(t(r.item))} target="_blank" rel="noreferrer">{t(r.url?(r.basis==='E'?'询价参考':'供应商'):'搜索材料')} ↗</a></div></div>
+ <h3>{t('移装候选')}</h3>
+ {p.pairs.map(([a,b])=><p key={b}>{t(byKey[a].name)} v{byKey[a].v} → {t(byKey[b].name)} v{byKey[b].v}</p>)}
+ <p>{t(p.pairs.length?'仅为设计对照，未实装验证。':'暂无直接移装依据。')}</p></dialog>
+}
+function Gallery({iot=false,openRow}){
+ const t=useT()
+ const [q,setQ]=useState(''),[cat,setCat]=useState(''),[scope,setScope]=useState(''),[status,setStatus]=useState(''),[version,setVersion]=useState('')
+ const [selected,pick]=useState(null),[limit,more]=useState(12)
+ const found=allParts.filter(p=>{
+  const entry=version?p.entries.find(e=>e.d.key===version):null
+  return (!iot||p.iot)&&(!cat||p.category===cat)&&(!version||entry)&&(!status||status===(entry?(entry.mesh?'待验证':'设计中'):p.status))&&
+   (!scope||(scope==='all'?p.entries.length===designs.length:scope==='multi'?p.entries.length>1:scope==='both'?new Set(p.entries.map(x=>x.d.mode)).size===2:p.pairs.some(([a,b])=>b===scope)))&&
+   matches(q,p.id,p.item,p.category,...p.entries.map(x=>x.d.name))
+ })
+ function reset(){setQ('');setCat('');setScope('');setVersion('');setStatus('');more(12)}
+ const chooseScope=s=>{reset();setScope(s);document.getElementById('gallery')?.scrollIntoView?.()}
+ return <>
+ {!iot&&<section className="commons"><div><small>01　/　COMPATIBILITY</small><h2>{t('哪些部件可以共用？')}</h2></div>
+ <div><p>{t('七套清单里有九项编号和名称都相同，包括顶板、网料和控制板。移装前仍要核对尺寸、接头与密封。')}</p>
+ <button onClick={()=>chooseScope('all')}>{t('查看七版同名件')} ↘</button></div>
+ <div><p>{t('从 v0.17 土培改为 v0.24 水培，45 项非承重配件中有 9 项列为直接移装候选。两份名单并不相同。')}</p>
+ <button onClick={()=>chooseScope('nest')}>{t('查看移装候选')} ↘</button></div></section>}
+ <section id="gallery"><small>{iot?'IOT':'02'}　/　COMPONENTS</small>
+ <div className="row"><h2>{t(iot?'监测与水路部件':'部件图廊')} <sup>{found.length}</sup></h2><input type="search" placeholder={t('搜索设计、部件、型号')} aria-label={t('搜索全部设计')} value={q} onChange={e=>setQ(e.target.value)}/></div>
+ <div className="tools galleryTools">
+ <Picker aria-label={t('部件分类')} value={cat} onValueChange={next=>setCat(next)}><option value="">{t('全部部件')}</option>{groups.filter(g=>!iot||allParts.some(p=>p.iot&&p.category===g)).map(g=><option key={g} value={g}>{t(g)}</option>)}</Picker>
+ <Picker aria-label={t('设计版本')} value={version} onValueChange={next=>setVersion(next)}><option value="">{t('全部版本')}</option>{designs.map(d=><option key={d.key} value={d.key}>v{d.v} · {t(d.mode)}</option>)}</Picker>
+ <Picker aria-label={t('共用范围')} value={scope} onValueChange={next=>setScope(next)}><option value="">{t('共用范围')}</option><option value="all">{t('七版同名')}</option><option value="both">{t('土培和水培')}</option><option value="multi">{t('多个版本')}</option>
+ {parts.pairs.map(([a,b])=><option key={b} value={b}>{t('移装候选')} · {byKey[a].v} → {byKey[b].v}{a==='shopS'?' S/H':''}</option>)}</Picker>
+ <Picker aria-label={t('状态')} value={status} onValueChange={next=>setStatus(next)}><option value="">{t('全部状态')}</option>{['设计中','待验证'].map(s=><option value={s} key={s}>{t(s)}</option>)}</Picker>
+ <button onClick={reset}>{t('清除筛选')}</button></div>
+ <p>{t('状态按公开资料推定。有对应模型的部件待验证，仅有清单的部件标为设计中。选择版本可查看该版进度。')}</p>
+ <div className="partGrid">{found.slice(0,limit).map(p=>{
+  const entry=version?p.entries.find(e=>e.d.key===version):p.preview
+  return <button className="partCard" key={p.k} onClick={()=>pick({p,entry})}>
+   <div className="partVisual"><PartImage p={p} entry={entry} mini/><code>{p.id}</code><Badge state={entry?.mesh?'待验证':'设计中'}/></div>
+   <div className="partName">{t(p.item)} <span>↗</span></div>
+   <small>{t(p.category)} · {p.entries.length} / 7　{p.pairs.length?t('移装候选'):''}</small>
+  </button>
+ })}</div>
+ {!found.length&&<p>{t('当前筛选没有匹配物料。')}</p>}
+ {found.length>limit&&<button className="black more" onClick={()=>more(n=>n+12)}>{t('显示更多')}　＋</button>}
+ {selected&&<PartDetail {...selected} close={()=>pick(null)} openRow={openRow}/>}</section></>
+}
+function Progress(){
+ const t=useT()
+ return <section className="progress">{[['已完成','整机模型与清单'],['设计中','部件与接口设计'],['待验证','实物装配与排水'],['未开始','实机联网测试']].map(([s,k])=><div key={k}><Badge state={s}/><h3>{t(k)}</h3></div>)}</section>
+}
+function Home({openRow,d}){
+ const t=useT()
+ return <><img className="valley" src="valley.webp" alt={t('太平洋西北地区')}/>
+ <section className="intro"><h1>{t('山葵庭院。')}<br/>{t('从一个部件开始。')}</h1>
+ <div><p>{t('我们为太平洋西北地区的庭院设计了双盆种植架。这里整理了 7 套设计、95 个部件条目和 28 条研究资料，供你按庭院条件挑选和改造。')}</p>
+ <button className="black" onClick={()=>document.getElementById('gallery').scrollIntoView({behavior:'smooth'})}>{t('浏览部件')} ↓</button> <a href={link('iot',d)}>IoT ↗</a></div></section>
+ <Progress/><Gallery openRow={openRow}/></>
+}
+function IoT({openRow}){
+ const t=useT(),[fault,setFault]=useState(false)
+ return <><section className="iotHero"><small>IoT　/　OFFLINE</small><h1>{t('从冠层到根区')}</h1><p>{t('温湿度探头记录冠层环境，分盆探头记录根温。控制板在本地保存记录并提醒巡检。空气湿度不能代替土壤含水量。')}</p>
+ <div className="flow">{[['M02 · M04','温湿度与根温'],['M03','本地控制板'],['M05','记录与提醒']].map(([id,k])=><div key={id}><code>{id}</code><h2>{t(k)}</h2></div>)}</div>
+ <div className="scenario"><div><Badge state="已完成"/>　{t('离线仿真')} · 37 / 37<p>{t('以下为合成场景，不读取设备，也不控制水泵。')}</p></div>
+ <div className="tools">{['正常','模拟漏水'].map((k,i)=><button key={k} aria-pressed={fault===!!i} onClick={()=>setFault(!!i)}>{t(k)}</button>)}</div></div>
+ <div className={fault?'alarm':'normal'} role="status">{t(fault?'第 48 秒检测到漏水，模拟停泵并锁定，等待现场复核。':'模拟按顺序供水，A 盆结束后轮到 B 盆。')}</div>
+ <p><Badge state="未开始"/>　{t('实机联网测试')}　·　{t('未连接实物或云端。')}</p></section><Gallery iot openRow={openRow}/></>
+}
+
+function App(){
+ const [lang,setLang]=useState(()=>{try{return ['zh','ja','en'].find(l=>l===localStorage.getItem('wasabi-lang'))||'zh'}catch{return 'zh'}})
+ const t=translate(lang)
+ useEffect(()=>{
+  document.documentElement.lang=lang==='zh'?'zh-CN':lang
+  document.title='Open Wasabi PNW · '+translate(lang)('山葵种植设计库')
+  try{localStorage.setItem('wasabi-lang',lang)}catch{}
+ },[lang])
+ const [[page,d],route]=useState(getRoute)
+ const [q,search]=useState(''),[part,setPart]=useState('')
+ const clear=()=>{search('');setPart('')}
+ useEffect(()=>{
+  const change=()=>{route(getRoute());window.scrollTo(0,0)}
+  window.addEventListener('hashchange',change)
+  return ()=>window.removeEventListener('hashchange',change)
+ },[])
+ function openRow(design,row){
+  setPart(row.category);search(row.id);location.hash=link('pod',design)
+ }
+ const filtered=(x,query=q,category=part)=>x.rows.filter(r=>(!category||r.category===category)&&(query.match(/^[A-Z]\d{2}$/i)?r.id===query.toUpperCase():matches(query,x.name,x.mode,'v'+x.v,r.id,r.item,r.category)))
+ const shown=page==='pod'?designs.filter(x=>filtered(x).length):designs
+ const rows=filtered(d)
+ function choose(x){
+  if(!shown.includes(x))clear()
+  location.hash=link('pod',x)
+ }
+ function refine(query,category){
+  search(query);setPart(category)
+  const hits=designs.filter(x=>filtered(x,query,category).length)
+  if(hits.length&&!hits.includes(d))location.replace(link('pod',hits.find(x=>x.mode===d.mode)||hits[0]))
+ }
+ return <Language.Provider value={lang}>
+ <header><a href="#home" className="brand" onClick={clear}><img width="38" src="leaf.svg" alt=""/><div>Open Wasabi <i>PNW</i></div></a>
+ <nav aria-label={t('工作区')}>{Object.entries(tabs).map(([id,label])=><button key={id} data-tab={id} aria-pressed={page===id} onClick={()=>{clear();location.hash=link(id,d)}}>{t(label)}</button>)}</nav>
+ <Picker className="language" aria-label="Language / 语言 / 言語" value={lang} onValueChange={next=>setLang(next)}><option value="zh">{'中文'}</option><option value="ja">{'日本語'}</option><option value="en">English</option></Picker>
+ {contact.repo&&<a className="db" href={contact.repo} target="_blank" rel="noreferrer">GitHub ↗</a>}</header>
+ {page==='home'||page==='iot'?<main className="landing">{page==='home'?<Home {...{d,openRow}}/>:<IoT openRow={openRow}/>}<footer><Download file="LICENSE">MIT License ↓</Download> · {t('本站代码及原创设计采用 MIT 许可，第三方资料归原权利人所有。')}</footer></main>:<div className={page==='pod'?'layout':'reading '+page}>{page==='pod'&&<Sidebar {...{d,page,choose,shown,clear}}/>}
+ <main><small id="kicker">WASABI POD　 /　 PACIFIC NORTHWEST</small>
+ {page==='plants'?<Plants/>:page==='research'?<Research/>:page==='feedback'?<Feedback key={d.key} d={d}/>:page==='compare'?<Compare d={d}/>:<>
+ <div className="titlebar"><h1>{t(d.name)} <em>v{d.v}</em></h1><small>{t(d.mode)}　/　{t('双盆')}　/　{t('试制前设计')}</small></div>
+ <div className="config"><input type="search" aria-label={t('搜索全部设计')} placeholder={t('搜索设计、部件、型号')} value={q} onChange={e=>refine(e.target.value,part)}/>
+ <Picker aria-label={t('部件分类')} value={part} onValueChange={next=>refine(q,next)}><option value="">{t('全部部件')}</option>{groups.map(g=><option key={g} value={g}>{t(g)}</option>)}</Picker>
+ <a href={link('plants',d)}>{t('种苗采购')} ↗</a><Download id="cad" file={'cad/'+d.key+'.step'}>{t('下载')} STEP ↓</Download><Download file={'bom/'+d.key+'.csv'}>{t('清单')} CSV ↓</Download></div>
+ {rows.length?<><Summary d={d} part={part} setPart={t=>refine(q,t)} focus={rows.length===1?rows[0].id:''}/><Materials key={d.key} d={d} rows={rows}/></>:
+ <div className="tools">{t('当前筛选没有匹配物料。')}<button onClick={clear}>{t('清除筛选')}</button></div>}
+ </>}
+ <footer><Download file="LICENSE">MIT License ↓</Download> · {t('本站代码及原创设计采用 MIT 许可，第三方资料归原权利人所有。')}</footer>
+ </main></div>}</Language.Provider>
+}
+createRoot(document.getElementById('root')).render(<App/>)

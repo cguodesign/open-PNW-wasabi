@@ -1,0 +1,41 @@
+﻿id,category,item,qty,unit,USD,basis,url,as_of,item_ja,item_en,unit_ja,unit_en,category_ja,category_en
+F15,框架,3030 立柱 1500,4,根,24.32,E,https://www.made-in-china.com/price/prodetail_Aluminum-Profile_YJFRLmyTgjUN.html,2026-12-27,3030 支柱 1500 mm,3030 upright · 1500 mm,本,pcs,フレーム,Frame
+F12,框架,3030 顶纵梁 1200,2,根,9.72,E,https://www.made-in-china.com/price/prodetail_Aluminum-Profile_YJFRLmyTgjUN.html,2026-12-27,3030 上部縦梁 1200 mm,3030 roof rail · 1200 mm,本,pcs,フレーム,Frame
+F06,框架,3030 端梁与托梁 600,8,根,19.44,E,https://www.made-in-china.com/price/prodetail_Aluminum-Profile_YJFRLmyTgjUN.html,2026-12-27,3030 端梁・受け梁 600 mm,3030 end and support beams · 600 mm,本,pcs,フレーム,Frame
+F16,框架,3060 承重梁 1200,2,根,17.00,E,https://www.made-in-china.com/price/prodetail_Aluminum-Profile_YJFRLmyTgjUN.html,2026-12-27,3060 荷重梁 1200 mm,3060 load beam · 1200 mm,本,pcs,フレーム,Frame
+F03,框架,定尺切割、端盖、去毛刺与包装,16,根,12.00,E,,2026-12-27,定尺切断・端部キャップ・バリ取り・梱包,"Cutting, end caps, deburring and packing",本,pcs,フレーム,Frame
+F04,框架,防腐柱脚与架侧连接,4,套,16.00,E,,2026-12-27,防食脚・枠接合具,Corrosion-resistant feet and frame joints,セット,sets,フレーム,Frame
+F05,框架,背及两端不锈钢交叉拉带,6,条,17.40,E,,2026-12-27,背面・側面ステンレス筋交い,Stainless cross straps for back and sides,本,pcs,フレーム,Frame
+F07,框架,槽8加厚承托座及紧固组,8,套,16.80,E,,2026-12-27,溝8補強受け金具・固定具,Slot 8 reinforced supports and hardware,セット,sets,フレーム,Frame
+F08,框架,分载板与限位件,2,件,28.00,E,,2026-12-27,荷重分散板・ストッパー,Load spreader and stops,個,pcs,フレーム,Frame
+F09,防护,SG41 适配衬条、封槽及 M4 件,4,套,10.00,E,,2026-12-27,SG41内張り・溝カバー・M4金具,"SG41 liners, slot covers and M4 hardware",セット,sets,防護,Protection
+F10,框架,角码、槽螺母与螺钉组,16,套,17.60,E,https://www.made-in-china.com/price/prodetail_Brackets_vBjJhyROSpkb.html,2026-12-27,ブラケット・溝ナット・ビス,"Brackets, T-nuts and screws",セット,sets,フレーム,Frame
+F11,防护,SG41 半壳与打印耗材,8,件,20.88,E,,2026-12-27,SG41半割シェル・造形材料,SG41 half-shells and filament,個,pcs,防護,Protection
+R01,顶棚,坡座和板夹、热胀密封,1,套,23.00,E,,2026-12-27,勾配台・板押さえ・伸縮シール,"Roof wedges, clips and expansion seals",セット,sets,屋根,Roof
+R02,顶棚,UV 乳白 PC 一片,1,片,49.00,E,,2026-12-27,耐UV乳白ポリカ板,UV-resistant opal polycarbonate sheet,枚,pcs,屋根,Roof
+R03,顶棚,后檐槽、托件及落水,1,套,21.00,E,,2026-12-27,背面雨どい・支持金具・縦どい,"Rear gutter, brackets and downpipe",セット,sets,屋根,Roof
+N01,防护,耐候网及封边料,5,延米,17.50,E,,2026-12-27,耐候ネット・縁材,Weatherproof mesh and edging,m,m,防護,Protection
+N02,防护,前卷杆和扣带,1,套,6.00,E,,2026-12-27,前面巻き棒・ベルト,Front roller and straps,セット,sets,防護,Protection
+N03,防护,槽边夹、封条与分体穿管套,1,包,12.00,E,,2026-12-27,溝クリップ・シール・割りブッシュ,"Slot clips, seals and split grommets",袋,packs,防護,Protection
+M01,监测,户外干盒、穿线密封和线束,1,套,17.00,E,,2026-12-27,屋外防水箱・ケーブルグランド・配線,"Outdoor dry box, glands and wiring",セット,sets,計測,Sensors
+M02,监测,SHT31 成品温湿度探头,1,件,19.90,Q,https://www.dfrobot.com/product-2160.html,2026-12-27,SHT31温湿度プローブ,SHT31 temperature and humidity probe,個,pcs,計測,Sensors
+M03,监测,XIAO ESP32C3,1,件,4.90,Q,https://www.seeedstudio.com/Seeed-XIAO-ESP32C3-p-5431.html,2026-12-27,XIAO ESP32C3,XIAO ESP32C3,個,pcs,計測,Sensors
+M04,监测,DS18B20 封装探头,6,件,41.40,Q,https://www.dfrobot.com/product-689.html,2026-12-27,DS18B20 封止プローブ,Sealed DS18B20 probe,個,pcs,計測,Sensors
+M05,监测,底板、时钟、存储、提示及低压接口,1,套,16.00,E,,2026-12-27,基板・時計・記録・通知・低電圧端子,"Baseboard, clock, storage, alerts and low-voltage I/O",セット,sets,計測,Sensors
+M06,监测,白色通风罩与可调支架,1,套,5.00,E,,2026-12-27,白色通気カバー・調整台,White vent hood and adjustable mount,セット,sets,計測,Sensors
+M07,监测,户外成品低压供电和保护,1,套,24.00,E,,2026-12-27,屋外用低電圧電源・保護装置,Outdoor low-voltage supply and protection,セット,sets,計測,Sensors
+I01,防护,盆号、巡检瓦、镜及线夹,1,包,8.00,E,,2026-12-27,鉢札・点検板・鏡・配線クリップ,"Pot labels, inspection tiles, mirror and cable clips",袋,packs,防護,Protection
+H01,种植容器,遮光 HDPE 独立浅床,2,件,46.00,E,,2026-12-27,遮光HDPE浅型ベッド,Opaque HDPE shallow bed,個,pcs,栽培容器,Containers
+H02,种植容器,砾料、根挡与独立护石隔区,2,套,32.00,E,,2026-12-27,砂利・根止め・砂利仕切り,"Gravel, root barrier and gravel screen",セット,sets,栽培容器,Containers
+H03,种植容器,主回水、低点排空及封接,2,套,24.00,E,,2026-12-27,戻り管・低部排水・シール,"Return line, low drain and seals",セット,sets,栽培容器,Containers
+H04,种植容器,独立侧堰、溜槽托件与防溅,2,套,20.00,E,,2026-12-27,側面堰・樋受け・飛散防止,"Side weir, chute bracket and splash guard",セット,sets,栽培容器,Containers
+H05,种植容器,布水、快拆及独立物理限流,2,套,24.00,E,,2026-12-27,分水管・着脱継手・流量制限器,"Distribution line, quick release and flow restrictor",セット,sets,栽培容器,Containers
+H06,种植容器,事故盘和独立引流口,2,套,36.00,E,,2026-12-27,漏水受け皿・排水口,Spill tray and diversion outlet,セット,sets,栽培容器,Containers
+H07,种植容器,低位遮光箱、隔热套与盖,2,套,54.00,E,,2026-12-27,下部遮光槽・断熱材・ふた,"Opaque lower tank, insulation and lid",セット,sets,栽培容器,Containers
+H08,水路与供电,TOPSFLO TL-B03-A12-0501 候选泵,2,件,48.00,E,https://www.topsflo.com/special-pumps/fda-hot-water-pump.html,2026-12-27,TOPSFLO TL-B03-A12-0501 ポンプ候補,TOPSFLO TL-B03-A12-0501 pump candidate,個,pcs,配管・電源,Plumbing & power
+H09,水路与供电,独立增氧及备用供气,2,套,82.00,E,,2026-12-27,独立曝気・予備送気,Independent aeration and backup air,セット,sets,配管・電源,Plumbing & power
+H10,水路与供电,SEN0204 箱低位检测,2,件,23.80,Q,https://www.dfrobot.com/product-1493.html,2026-12-27,SEN0204 低水位センサー,SEN0204 low-level sensor,個,pcs,配管・電源,Plumbing & power
+H11,水路与供电,独立高位开关和保护罩,2,套,24.00,E,,2026-12-27,高水位スイッチ・カバー,High-level switch and guard,セット,sets,配管・電源,Plumbing & power
+H12,水路与供电,回流存在与接盘检漏,2,组,44.00,E,,2026-12-27,戻り流量・受け皿漏水検知,Return flow and tray leak detection,組,sets,配管・電源,Plumbing & power
+H13,水路与供电,独立停机、干转保护、成品供电,2,套,90.00,E,,2026-12-27,個別停止・空運転防止・電源,"Independent shutdown, dry-run protection and power",セット,sets,配管・電源,Plumbing & power
+H14,水路与供电,分路适配、湿端护套与接头,2,套,30.00,E,,2026-12-27,分岐アダプター・防水スリーブ・継手,"Branch adapters, wet-end sleeves and fittings",セット,sets,配管・電源,Plumbing & power

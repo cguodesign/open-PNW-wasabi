@@ -1,0 +1,23 @@
+{
+  "name": "open-wasabi-pnw",
+  "private": true,
+  "scripts": {
+    "build": "node bundle.cjs",
+    "test": "npm run build && node audit.cjs && node verify.cjs && node ui-test.cjs",
+    "offline": "npm test && node standalone.cjs",
+    "dev": "node dev.cjs --watch",
+    "preview": "node dev.cjs",
+    "start": "npm run dev"
+  },
+  "dependencies": {
+    "@radix-ui/react-select": "2.2.6",
+    "fflate": "https://registry.npmjs.org/fflate/-/fflate-0.8.3.tgz",
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
+  },
+  "devDependencies": {
+    "esbuild": "0.27.3",
+    "jsdom": "27.4.0"
+  },
+  "license": "MIT"
+}
