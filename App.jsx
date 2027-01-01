@@ -5,7 +5,7 @@ import {useContext,createContext,useEffect,useState,useRef} from 'react'
 import {createRoot} from 'react-dom/client'
 
 const tabs={home:'首页',iot:'IoT',pod:'设计与物料',compare:'版本对比',research:'研究资料',plants:'种苗采购',feedback:'参与反馈'}
-const Language=createContext('zh')
+const Language=createContext('en')
 const translate=lang=>key=>strings[key]?.[lang]||key
 const useT=()=>translate(useContext(Language))
 const words=(...xs)=>xs.flat().flatMap(x=>[x,strings[x]?.en,strings[x]?.ja]).join(' ')
@@ -272,13 +272,16 @@ function IoT({openRow}){
 }
 
 function App(){
- const [lang,setLang]=useState(()=>{try{return ['zh','ja','en'].find(l=>l===localStorage.getItem('wasabi-lang'))||'zh'}catch{return 'zh'}})
+ const [lang,setLang]=useState(()=>{try{return ['zh','ja','en'].find(l=>l===localStorage.getItem('wasabi-lang'))||'en'}catch{return 'en'}})
  const t=translate(lang)
  useEffect(()=>{
   document.documentElement.lang=lang==='zh'?'zh-CN':lang
   document.title='Open Wasabi PNW · '+translate(lang)('山葵种植设计库')
-  try{localStorage.setItem('wasabi-lang',lang)}catch{}
  },[lang])
+ function chooseLanguage(next){
+  setLang(next)
+  try{localStorage.setItem('wasabi-lang',next)}catch{}
+ }
  const [[page,d],route]=useState(getRoute)
  const [q,search]=useState(''),[part,setPart]=useState('')
  const clear=()=>{search('');setPart('')}
@@ -305,7 +308,7 @@ function App(){
  return <Language.Provider value={lang}>
  <header><a href="#home" className="brand" onClick={clear}><img width="38" src="leaf.svg" alt=""/><div>Open Wasabi <i>PNW</i></div></a>
  <nav aria-label={t('工作区')}>{Object.entries(tabs).map(([id,label])=><button key={id} data-tab={id} aria-pressed={page===id} onClick={()=>{clear();location.hash=link(id,d)}}>{t(label)}</button>)}</nav>
- <Picker className="language" aria-label="Language / 语言 / 言語" value={lang} onValueChange={next=>setLang(next)}><option value="zh">{'中文'}</option><option value="ja">{'日本語'}</option><option value="en">English</option></Picker>
+ <Picker className="language" aria-label="Language / 语言 / 言語" value={lang} onValueChange={chooseLanguage}><option value="zh">{'中文'}</option><option value="ja">{'日本語'}</option><option value="en">English</option></Picker>
  {contact.repo&&<a className="db" href={contact.repo} target="_blank" rel="noreferrer">GitHub ↗</a>}</header>
  {page==='home'||page==='iot'?<main className="landing">{page==='home'?<Home {...{d,openRow}}/>:<IoT openRow={openRow}/>}<footer><Download file="LICENSE">MIT License ↓</Download> · {t('本站代码及原创设计采用 MIT 许可，第三方资料归原权利人所有。')}</footer></main>:<div className={page==='pod'?'layout':'reading '+page}>{page==='pod'&&<Sidebar {...{d,page,choose,shown,clear}}/>}
  <main><small id="kicker">WASABI POD　 /　 PACIFIC NORTHWEST</small>

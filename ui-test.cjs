@@ -42,6 +42,11 @@ async function input(s,value){
 }
 ;(async()=>{
  await wait()
+ assert.equal(doc.documentElement.lang,'en')
+ assert.match($('.intro h1').textContent,/wasabi garden/i)
+ assert.equal($('.language').textContent.trim(),'English')
+ assert.equal(w.localStorage.getItem('wasabi-lang'),null)
+ await choose('.language','zh')
  assert.equal(all('.partCard').length,12)
  assert.equal(all('.galleryTools button[role=combobox]').length,4)
  assert.equal(all('header button.language svg').length,1)
