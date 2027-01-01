@@ -205,36 +205,61 @@ function PartDetail({p,close,openRow,entry:initial}){
  {p.pairs.map(([a,b])=><p key={b}>{t(byKey[a].name)} v{byKey[a].v} → {t(byKey[b].name)} v{byKey[b].v}</p>)}
  <p>{t(p.pairs.length?'仅为设计对照，未实装验证。':'暂无直接移装依据。')}</p></dialog>
 }
-function Gallery({openRow}){
+const functionsById={
+ "M01": "保护控制板和接线，减少雨水侵入。",
+ "M02": "测量叶片附近的空气温度和湿度。",
+ "M03": "读取传感器数据，在本地处理告警。",
+ "M04": "分盆记录根区温度，比较两盆的变化。",
+ "M05": "为读数加上时间，保存记录并提示巡检。",
+ "M06": "为探头遮挡水花，同时保持通风。",
+ "M07": "为监测装置提供低压电源和电路保护。",
+ "H08": "让水从水箱循环到种植盆。",
+ "H09": "为水中的根系补充氧气。",
+ "H10": "检测水箱低水位，防止水泵空转。",
+ "H11": "检测水位过高，提示溢水风险。",
+ "H12": "检查回水是否正常，并检测漏水。",
+ "H13": "为水泵供电，在故障时保护回路。",
+ "H14": "保护水路接口，具体配置因版本而异。",
+ "temp": "测量循环水温，保护水温探头。"
+}
+const purpose=p=>functionsById[p.id==='H14'&&p.item.includes('水温')?'temp':p.id]
+const iotParts=allParts.filter(p=>purpose(p)).sort((a,b)=>b.id[0].localeCompare(a.id[0])||a.id.localeCompare(b.id))
+function Gallery({openRow,iot=false}){
+ const inventoryList=iot?iotParts:allParts
  const t=useT()
  const [q,setQ]=useState(''),[cat,setCat]=useState(''),[scope,setScope]=useState(''),[status,setStatus]=useState(''),[version,setVersion]=useState('')
  const [selected,pick]=useState(null),[limit,more]=useState(12)
- const found=allParts.filter(p=>{
+ const found=inventoryList.filter(p=>{
   const entry=version?p.entries.find(e=>e.d.key===version):null
   return (!cat||p.category===cat)&&(!version||entry)&&(!status||status===(entry?(entry.mesh?'待验证':'设计中'):p.status))&&
    (!scope||(scope==='all'?p.entries.length===designs.length:scope==='multi'?p.entries.length>1:scope==='both'?new Set(p.entries.map(x=>x.d.mode)).size===2:p.pairs.some(([a,b])=>b===scope)))&&
-   matches(q,p.id,p.item,p.category,...p.entries.map(x=>x.d.name))
+   matches(q,p.id,p.item,p.category,iot?purpose(p):"",...p.entries.map(x=>x.d.name))
  })
  function reset(){setQ('');setCat('');setScope('');setVersion('');setStatus('');more(12)}
  const chooseScope=s=>{reset();setScope(s);document.getElementById('gallery')?.scrollIntoView?.()}
  return <>
- <section className="commons"><div><small>01　/　COMPATIBILITY</small><h2>{t('哪些部件可以共用？')}</h2></div>
+ {!iot&&<section className="commons"><div><small>01　/　COMPATIBILITY</small><h2>{t('哪些部件可以共用？')}</h2></div>
  <div><p>{t('七套清单里有九项编号和名称都相同，包括顶板、网料和控制板。移装前仍要核对尺寸、接头与密封。')}</p>
  <button onClick={()=>chooseScope('all')}>{t('查看七版同名件')} ↘</button></div>
  <div><p>{t('从 v0.17 土培改为 v0.24 水培，45 项非承重配件中有 9 项列为直接移装候选。两份名单并不相同。')}</p>
- <button onClick={()=>chooseScope('nest')}>{t('查看移装候选')} ↘</button></div></section>
- <section id="gallery"><small>02　/　COMPONENTS</small>
- <div className="row"><h2>{t('部件图廊')} <sup>{found.length}</sup></h2><input type="search" placeholder={t('搜索设计、部件、型号')} aria-label={t('搜索全部设计')} value={q} onChange={e=>setQ(e.target.value)}/></div>
+ <button onClick={()=>chooseScope('nest')}>{t('查看移装候选')} ↘</button></div></section>}
+ <section id="gallery">{!iot&&<small>02　/　COMPONENTS</small>}
+ <div className="row"><h2>{t(iot?'监测与水路部件':'部件图廊')} <sup>{found.length}</sup></h2><input type="search" placeholder={t('搜索设计、部件、型号')} aria-label={t('搜索全部设计')} value={q} onChange={e=>setQ(e.target.value)}/></div>
  <div className="tools galleryTools">
- <Picker aria-label={t('部件分类')} value={cat} onValueChange={next=>setCat(next)}><option value="">{t('全部部件')}</option>{groups.map(g=><option key={g} value={g}>{t(g)}</option>)}</Picker>
+ <Picker aria-label={t('部件分类')} value={cat} onValueChange={next=>setCat(next)}><option value="">{t('全部部件')}</option>{groups.filter(g=>!iot||iotParts.some(p=>p.category===g)).map(g=><option key={g} value={g}>{t(g)}</option>)}</Picker>
  <Picker aria-label={t('设计版本')} value={version} onValueChange={next=>setVersion(next)}><option value="">{t('全部版本')}</option>{designs.map(d=><option key={d.key} value={d.key}>v{d.v} · {t(d.mode)}</option>)}</Picker>
  <Picker aria-label={t('共用范围')} value={scope} onValueChange={next=>setScope(next)}><option value="">{t('共用范围')}</option><option value="all">{t('七版同名')}</option><option value="both">{t('土培和水培')}</option><option value="multi">{t('多个版本')}</option>
  {parts.pairs.map(([a,b])=><option key={b} value={b}>{t('移装候选')} · {byKey[a].v} → {byKey[b].v}{a==='shopS'?' S/H':''}</option>)}</Picker>
  <Picker aria-label={t('状态')} value={status} onValueChange={next=>setStatus(next)}><option value="">{t('全部状态')}</option>{['设计中','待验证'].map(s=><option value={s} key={s}>{t(s)}</option>)}</Picker>
  <button onClick={reset}>{t('清除筛选')}</button></div>
  <p>{t('状态按公开资料推定。有对应模型的部件待验证，仅有清单的部件标为设计中。选择版本可查看该版进度。')}</p>
- <div className="partGrid">{found.slice(0,limit).map(p=>{
+ {iot&&<p>{t('以下是设计用途。选择部件可查看模型、适用版本和采购清单。')}</p>}
+ <div className={iot?'iotList':'partGrid'}>{found.slice(0,iot?found.length:limit).map(p=>{
   const entry=version?p.entries.find(e=>e.d.key===version):p.preview
+  if(iot)return <button className="iotPart" key={p.k} onClick={()=>pick({p,entry})}>
+   <code>{p.id}</code><b>{t(p.item)}</b><span>{t(purpose(p))}</span>
+   <Badge state={entry?.mesh?'待验证':'设计中'}/><span aria-hidden="true">↗</span>
+  </button>
   return <button className="partCard" key={p.k} onClick={()=>pick({p,entry})}>
    <div className="partVisual"><PartImage p={p} entry={entry} mini/><code>{p.id}</code><Badge state={entry?.mesh?'待验证':'设计中'}/></div>
    <div className="partName">{t(p.item)} <span>↗</span></div>
@@ -242,7 +267,7 @@ function Gallery({openRow}){
   </button>
  })}</div>
  {!found.length&&<p>{t('当前筛选没有匹配物料。')}</p>}
- {found.length>limit&&<button className="black more" onClick={()=>more(n=>n+12)}>{t('显示更多')}　＋</button>}
+ {!iot&&found.length>limit&&<button className="black more" onClick={()=>more(n=>n+12)}>{t('显示更多')}　＋</button>}
  {selected&&<PartDetail {...selected} close={()=>pick(null)} openRow={openRow}/>}</section></>
 }
 function Progress(){
@@ -313,7 +338,7 @@ function App(){
  {contact.repo&&<a className="db" href={contact.repo} target="_blank" rel="noreferrer">GitHub ↗</a>}</header>
  {page==='home'?<main className="landing"><Home {...{d,openRow}}/><footer><Download file="LICENSE">MIT License ↓</Download> · {t('本站代码及原创设计采用 MIT 许可，第三方资料归原权利人所有。')}</footer></main>:<div className={'reading '+page}>
  <main>{page==='pod'?<DesignSwitch {...{d,choose,shown,clear}}/>:<small id="kicker">WASABI POD　 /　 PACIFIC NORTHWEST</small>}
- {page==='iot'?<IoT/>:page==='plants'?<Plants/>:page==='research'?<Research/>:page==='feedback'?<Feedback key={d.key} d={d}/>:page==='compare'?<Compare d={d}/>:<>
+ {page==='iot'?<><IoT/><Gallery iot openRow={openRow}/></>:page==='plants'?<Plants/>:page==='research'?<Research/>:page==='feedback'?<Feedback key={d.key} d={d}/>:page==='compare'?<Compare d={d}/>:<>
  <div className="titlebar"><h1>{t(d.name)} <em>v{d.v}</em></h1><small>{t(d.mode)}　/　{t('双盆')}　/　{t('试制前设计')}</small></div>
  <div className="config"><input type="search" aria-label={t('搜索全部设计')} placeholder={t('搜索设计、部件、型号')} value={q} onChange={e=>refine(e.target.value,part)}/>
  <Picker aria-label={t('部件分类')} value={part} onValueChange={next=>refine(q,next)}><option value="">{t('全部部件')}</option>{groups.map(g=><option key={g} value={g}>{t(g)}</option>)}</Picker>

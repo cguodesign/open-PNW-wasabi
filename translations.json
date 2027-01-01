@@ -1178,5 +1178,73 @@
   "在不放植物的测试台上，验证漏水或堵塞时水泵能否自动停止。": {
     "en": "Test whether the pump stops automatically during a leak or blockage on a bench without plants.",
     "ja": "植物を置かずに試験台で漏水や詰まりを再現し、ポンプが自動停止するか確認します。"
+  },
+  "保护控制板和接线，减少雨水侵入。": {
+    "en": "Shield the controller and wiring from rain.",
+    "ja": "制御基板と配線を雨から守ります。"
+  },
+  "测量叶片附近的空气温度和湿度。": {
+    "en": "Measure air temperature and humidity near the leaves.",
+    "ja": "葉の周りの気温と湿度を測ります。"
+  },
+  "读取传感器数据，在本地处理告警。": {
+    "en": "Read sensors and handle alerts locally.",
+    "ja": "センサーの値を読み取り、現地で警報を処理します。"
+  },
+  "分盆记录根区温度，比较两盆的变化。": {
+    "en": "Track root temperature in each pot and compare the two.",
+    "ja": "鉢ごとの根域温度を記録して比較します。"
+  },
+  "为读数加上时间，保存记录并提示巡检。": {
+    "en": "Timestamp and store readings and flag when to inspect the system.",
+    "ja": "測定時刻と数値を保存し、点検を促します。"
+  },
+  "为探头遮挡水花，同时保持通风。": {
+    "en": "Keep spray off the sensor while allowing airflow.",
+    "ja": "通気を保ちながら水しぶきを防ぎます。"
+  },
+  "为监测装置提供低压电源和电路保护。": {
+    "en": "Supply low-voltage power and protect the monitoring circuit.",
+    "ja": "監視装置に低電圧で給電し、回路を保護します。"
+  },
+  "让水从水箱循环到种植盆。": {
+    "en": "Circulate water from the tank to the pots.",
+    "ja": "タンクから鉢へ水を循環させます。"
+  },
+  "为水中的根系补充氧气。": {
+    "en": "Supply oxygen to submerged roots.",
+    "ja": "水中の根に酸素を供給します。"
+  },
+  "检测水箱低水位，防止水泵空转。": {
+    "en": "Detect low tank levels to help prevent the pump running dry.",
+    "ja": "タンクの水位低下を検知し、ポンプの空運転を防ぎます。"
+  },
+  "检测水位过高，提示溢水风险。": {
+    "en": "Detect high water levels that could lead to overflow.",
+    "ja": "水位の上昇を検知し、あふれる危険を知らせます。"
+  },
+  "检查回水是否正常，并检测漏水。": {
+    "en": "Check return flow and detect leaks.",
+    "ja": "戻り水の流れと漏水を確認します。"
+  },
+  "为水泵供电，在故障时保护回路。": {
+    "en": "Power the pumps and protect circuits during faults.",
+    "ja": "ポンプに給電し、異常時に回路を保護します。"
+  },
+  "保护水路接口，具体配置因版本而异。": {
+    "en": "Protect wet-side connections. Fittings vary by design.",
+    "ja": "水回りの接続部を保護します。仕様は設計ごとに異なります。"
+  },
+  "测量循环水温，保护水温探头。": {
+    "en": "Measure circulating water temperature and protect the probe.",
+    "ja": "循環水の温度を測り、プローブを保護します。"
+  },
+  "监测与水路部件": {
+    "en": "Monitoring and water system parts",
+    "ja": "監視・給水部品"
+  },
+  "以下是设计用途。选择部件可查看模型、适用版本和采购清单。": {
+    "en": "These are intended functions. Select a part to see its model, compatible designs and materials list.",
+    "ja": "各部品の設計上の用途です。部品を選ぶとモデル、対応する設計、部品表を確認できます。"
   }
 }

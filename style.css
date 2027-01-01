@@ -212,3 +212,23 @@ header nav button{font-size:13px}
 .iotStatus li+li{margin-top:12px}
 .iotStatus li::marker{color:var(--green);font-weight:600}
 @media(max-width:700px){.iotStatus section{grid-template-columns:1fr;gap:10px}}
+
+.iotStatus section{padding:20px 0}
+.iotStatus p,.iotStatus ol{font-size:16px}
+.iotStatus li+li{margin-top:3px}
+.iot #gallery{border-top:1px solid var(--rule);padding-top:28px}
+.iot #gallery h2{font-size:clamp(23px,2vw,32px)}
+.iot #gallery sup{font:14px monospace;color:var(--dim)}
+.iot #gallery>p{margin:6px 0}
+.iotList{margin-top:22px}
+.iotPart{display:grid;width:100%;grid-template-columns:4em 1fr 1.4fr auto 1em;align-items:center;gap:18px;text-align:left;padding:18px 10px;border-top:1px solid var(--rule);line-height:1.5}
+.iotPart code,.iotPart span:last-child{color:var(--green)}
+.iotPart b{font-weight:550;overflow-wrap:anywhere}
+.iotPart span:nth-child(3){color:var(--dim)}
+.iotPart:hover{background:var(--control-hover)}
+@media(max-width:760px){
+ .iotPart{grid-template-columns:1fr auto auto;gap:6px 12px;padding:16px 4px}
+ .iotPart b,.iotPart span:nth-child(3){grid-column:1/-1}
+ .iotPart .state{grid-area:1/2}
+ .iotPart span:last-child{grid-area:1/3}
+}

@@ -36,4 +36,4 @@ MIT applies to project code and original designs, including exported CAD. Third-
 
 The gallery groups the 253 entries by ID and name. A match across versions does not establish fit. parts.json lists model tags and a conservative subset of nonstructural transfer candidates for four soil-to-hydro pairs. Check dimensions and connections before reuse. Each preview isolates the matching assembly geometry, which can include multiple instances and placeholders. Category icons indicate entries without separate geometry. Status labels reflect documentation coverage, not certification.
 
-IoT reports the current stage, next steps and date of the last status review. The reported 37 checks cover the offline prototype test suite. No firmware, raw logs or device credentials are included.
+IoT reports the current stage, next steps and date of the last status review. The searchable IoT list describes each part’s intended function and links to models and materials. The reported 37 checks cover the offline prototype test suite. No firmware, raw logs or device credentials are included.
