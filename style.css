@@ -130,11 +130,11 @@ header .db{background:white;border-radius:22px;padding:7px 14px;color:#181a18}
 main.landing,.reading{width:min(93%,1490px);margin-inline:auto}
 main.landing{padding:0 0 55px}
 .valley{display:block;width:100%;height:auto;aspect-ratio:3/1;object-fit:cover;border-radius:6px}
-.intro,.commons,.progress,.partGrid,.detailCols,.flow{display:grid;gap:26px}
+.intro,.commons,.progress,.partGrid,.detailCols{display:grid;gap:26px}
 .intro{grid-template-columns:1.52fr 1fr;align-items:center;padding:clamp(35px,5vw,78px) 0}
-.intro h1,.iotHero h1{font-size:clamp(40px,4.8vw,78px);line-height:1.1;letter-spacing:-.055em;font-weight:550;margin:0}
+.intro h1{font-size:clamp(40px,4.8vw,78px);line-height:1.1;letter-spacing:-.055em;font-weight:550;margin:0}
 :lang(en) .intro h1{font-size:clamp(36px,4vw,70px)}
-.intro p,.commons p,.iotHero p{font-size:clamp(15px,1.21vw,19px);color:#4f5751;line-height:1.65;max-width:47em}
+.intro p,.commons p{font-size:clamp(15px,1.21vw,19px);color:#4f5751;line-height:1.65;max-width:47em}
 .black{background:#151915;color:white;padding:11px 21px;border-radius:28px;margin:20px 15px 0 0;font-weight:500}
 .black:hover{background:#33543c}
 .progress{grid-template-columns:repeat(4,1fr);border-block:1px solid #dce1dc;padding:26px 0}
@@ -175,15 +175,6 @@ main.landing{padding:0 0 55px}
 .detailCols .partVisual{min-height:240px}
 
 .detailCols .stage{background:transparent}
-.iotHero{padding:4vw;background:#f0f3ee;border-radius:10px}
-.iotHero h1{margin:14px 0}
-.flow{grid-template-columns:repeat(3,1fr);margin:35px 0}
-.flow div{border-top:2px solid #406646;padding-top:15px}
-.flow h2{font-size:clamp(18px,2vw,32px)}
-.scenario{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
-.scenario button[aria-pressed=true]{background:#1d201e;color:white}
-.alarm,.normal{margin:16px 0;padding:18px;background:#e2ecd7;border-radius:8px}
-.alarm{background:#fbe6d6}
 @media(max-width:1220px){
 header{width:94%;gap:10px;padding:12px 18px;border-radius:24px;margin:12px auto 22px}
 header nav{order:3;width:100%;justify-content:flex-start;overflow-x:auto}
@@ -208,7 +199,16 @@ header nav button{font-size:13px}
 .partCard .state{top:7px;right:6px;font-size:10px;padding:3px 6px}
 .partCard .partVisual{aspect-ratio:1/1}
 .galleryTools select{max-width:100%;font-size:13px}
-.flow{grid-template-columns:1fr;gap:10px}
 .partDetail{padding:15px}
 #gallery>.row input{min-width:0;width:100%}
 }
+
+.iotStatus .row{margin:10px 0 28px}
+.iotStatus h1,.iotStatus ol{margin:0}
+.iotStatus section{display:grid;grid-template-columns:24% 1fr;gap:16px;border-top:1px solid var(--rule);padding:clamp(22px,3vw,42px) 0}
+.iotStatus h2{color:var(--green);font-size:clamp(18px,1.6vw,24px)}
+.iotStatus p,.iotStatus ol{font-size:clamp(16px,1.3vw,20px);color:inherit;line-height:1.65;max-width:68ch}
+.iotStatus ol{padding-left:1.45em}
+.iotStatus li+li{margin-top:12px}
+.iotStatus li::marker{color:var(--green);font-weight:600}
+@media(max-width:700px){.iotStatus section{grid-template-columns:1fr;gap:10px}}

@@ -11,7 +11,7 @@
 }
 :focus-visible{outline:2px solid var(--focus);outline-offset:3px}
 header{--focus:#c4e8ba}
-button.picker,.tools .picker,input[type=search],textarea,.galleryTools>button,.scenario button,.toolbar button{
+button.picker,.tools .picker,input[type=search],textarea,.galleryTools>button,.toolbar button{
  border:1px solid var(--control-border);border-radius:var(--control-radius);
  background:#fff;color:var(--control-ink);min-height:var(--control-height);max-width:100%;
  padding:8px 13px;font:inherit;line-height:1.4;

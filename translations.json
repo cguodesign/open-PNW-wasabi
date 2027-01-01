@@ -1075,10 +1075,6 @@
     "en": "See reuse candidates",
     "ja": "移設候補を見る"
   },
-  "监测与水路部件": {
-    "en": "Sensors and water systems",
-    "ja": "計測・水路部品"
-  },
   "部件图廊": {
     "en": "Parts gallery",
     "ja": "部品ギャラリー"
@@ -1151,52 +1147,36 @@
     "en": "Explore parts",
     "ja": "部品を見る"
   },
-  "从冠层到根区": {
-    "en": "From canopy to roots",
-    "ja": "葉から根まで"
+  "IoT 项目进度": {
+    "en": "IoT project status",
+    "ja": "IoT プロジェクトの進捗"
   },
-  "温湿度探头记录冠层环境，分盆探头记录根温。控制板在本地保存记录并提醒巡检。空气湿度不能代替土壤含水量。": {
-    "en": "The design tracks air temperature and humidity at the canopy and root temperature in each pot. A local controller logs readings and prompts checks. Air humidity cannot measure soil moisture.",
-    "ja": "葉の周囲の温湿度と鉢ごとの根域温度を測り、基板に記録して点検を促す設計です。空気の湿度で土壌水分は測れません。"
+  "最近更新": {
+    "en": "Last updated",
+    "ja": "最終更新"
   },
-  "温湿度与根温": {
-    "en": "Air and root sensors",
-    "ja": "温湿度・根域温度"
+  "当前阶段": {
+    "en": "Current stage",
+    "ja": "現在の段階"
   },
-  "本地控制板": {
-    "en": "Local controller",
-    "ja": "制御基板"
+  "灌溉与告警软件已通过 37 项离线测试。硬件还需实测，实机联网测试尚未开始。": {
+    "en": "The irrigation and alert software passed all 37 offline tests. Hardware verification is still pending, and network testing on physical devices has not started.",
+    "ja": "灌水・警報ソフトウェアはオフラインテスト全37件に合格しました。実機での動作確認とネットワーク試験はこれからです。"
   },
-  "记录与提醒": {
-    "en": "Logs and reminders",
-    "ja": "記録・通知"
+  "下一步": {
+    "en": "Next steps",
+    "ja": "次のステップ"
   },
-  "离线仿真": {
-    "en": "Offline simulation tests",
-    "ja": "オフライン模擬試験"
+  "校准水箱称重传感器，检查满箱时的读数是否稳定。": {
+    "en": "Calibrate the tank scale and check that readings stay stable with a full tank.",
+    "ja": "水タンクの重量センサーを校正し、満水時に測定値が安定するか確認します。"
   },
-  "以下为合成场景，不读取设备，也不控制水泵。": {
-    "en": "Synthetic scenarios only. No device readings or pump control.",
-    "ja": "模擬シナリオです。機器の読み取りやポンプの操作は行いません。"
+  "用清水分别测量两路供水量，核对每次浇水的误差。": {
+    "en": "Measure how much water each line delivers and compare it with the target volume.",
+    "ja": "清水で2系統の給水量を個別に測り、目標量との差を確認します。"
   },
-  "正常": {
-    "en": "Normal",
-    "ja": "正常"
-  },
-  "模拟漏水": {
-    "en": "Simulate leak",
-    "ja": "漏水を再現"
-  },
-  "第 48 秒检测到漏水，模拟停泵并锁定，等待现场复核。": {
-    "en": "At 48 seconds a simulated leak stops and locks the pump pending inspection.",
-    "ja": "48秒時点で漏水を検知。現場確認までポンプを模擬停止・ロックします。"
-  },
-  "模拟按顺序供水，A 盆结束后轮到 B 盆。": {
-    "en": "The simulation waters pot A first, then pot B.",
-    "ja": "模擬給水は鉢Aの後に鉢Bを処理します。"
-  },
-  "未连接实物或云端。": {
-    "en": "No device or cloud connection.",
-    "ja": "実機・クラウドへの接続はありません。"
+  "在不放植物的测试台上，验证漏水或堵塞时水泵能否自动停止。": {
+    "en": "Test whether the pump stops automatically during a leak or blockage on a bench without plants.",
+    "ja": "植物を置かずに試験台で漏水や詰まりを再現し、ポンプが自動停止するか確認します。"
   }
 }
