@@ -120,7 +120,7 @@ header button.language:is(:hover,[data-state=open]){background:#414b43;border-co
 
 @media(min-width:731px){
  .materials table{table-layout:fixed;min-width:800px}
- .materials th:nth-child(1){width:max(84px,7%)}
+ .materials th:nth-child(1){width:84px}
  .materials th:nth-child(2){width:14%}
  .materials th:nth-child(4){width:10%}
  .materials th:nth-child(5){width:12%}
