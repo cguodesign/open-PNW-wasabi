@@ -69,13 +69,9 @@ header button.language:is(:hover,[data-state=open]){background:#414b43;border-co
  .galleryTools button:not(.picker){grid-column:1/-1}
 }
 @media(prefers-reduced-motion:reduce){.picker svg,button.picker{transition:none}}
-.reading{margin:0 auto;width:min(92%,1020px)}
 .reading main{padding:clamp(16px,3vw,42px) 0 60px}
 .reading h1{font-size:clamp(30px,3.4vw,48px);margin:10px 0 24px}
-.reading.compare{width:min(92%,1240px)}
-.reading.feedback{max-width:760px}
 .reading.feedback textarea{width:100%;max-width:100%}
-.reading.plants{max-width:880px}
 .reading.plants article{display:grid;gap:8px;grid-template-columns:1fr auto;align-items:center}
 .reading.plants article small{grid-column:1/-1}
 .reading.plants article h2{font-size:clamp(18px,2.3vw,26px)}
@@ -92,4 +88,29 @@ header button.language:is(:hover,[data-state=open]){background:#414b43;border-co
  .reading.plants article{display:flex;flex-direction:column;align-items:flex-start}
  .compare .pair .stage{min-height:230px}
  .compare th,.compare td{padding:10px 8px}
+}
+
+.pod h1{margin:0;font-size:clamp(26px,3vw,40px)}
+.designSwitch{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-bottom:20px;border-bottom:1px solid var(--rule);margin-bottom:24px}
+#versions{flex:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px}
+#versions button{display:flex;align-items:center;text-align:left;gap:9px;padding:7px 10px;border:1px solid transparent;border-radius:12px;min-width:0}
+#versions button:hover{background:var(--control-hover)}
+#versions button[aria-pressed=true]{background:#f1f6ef;border-color:#abc4ae}
+#versions span{display:grid;gap:2px;line-height:1.3;overflow-wrap:anywhere}
+#versions b{font-size:13px;font-weight:600}
+#versions small{font-size:12px}
+#versions .mini{width:40px;height:46px}
+@media(max-width:1100px){
+ #versions{flex-basis:100%;order:2}
+ .designSwitch{gap:10px}
+}
+@media(max-width:760px){
+ #versions{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+ #versions button{padding:6px;gap:6px}
+ #versions .mini{width:30px;height:36px}
+ .designSwitch{padding-bottom:12px;margin-bottom:16px}
+}
+@media(max-width:460px){
+ #versions .mini{display:none}
+ #versions button{padding:8px}
 }

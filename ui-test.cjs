@@ -74,6 +74,8 @@ async function input(s,value){
  await choose('.config .picker','__all__')
  await click('td input')
  assert(w.localStorage.getItem('wasabi-shopping-nest'))
+ assert(!$('aside'))
+ assert.equal(all('main #versions button').length,4)
  await click('#soilChoice')
  assert.equal(all('#versions button').length,3)
  await input('.config input','FIT0563')
@@ -110,7 +112,7 @@ async function input(s,value){
  await click('nav [data-tab=pod]')
  for(const k of ['nest','shopS','shopH','lean','garden','twin','dry']){
   w.location.hash='#pod/'+k;await wait()
-  assert.equal(all('a[download]').length,5)
+  assert.equal(all('a[download]').length,3)
   for(const a of all('a[download]')){
    assert.equal(a.download,a.getAttribute('href').split('/').pop())
    if(a.download==='LICENSE')continue

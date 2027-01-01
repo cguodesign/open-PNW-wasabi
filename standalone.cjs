@@ -54,7 +54,7 @@ require('node:vm').runInContext(code,dom.getInternalVMContext())
   await new Promise(done=>setTimeout(done,180))
   const links=w.document.querySelectorAll('a[download]')
   
-  assert.equal(links.length,5)
+  assert.equal(links.length,3)
   for(const link of links){
    const file=link.download==='LICENSE'?'LICENSE':(link.download.endsWith('.step')?'cad/':'bom/')+link.download
    const blob=blobs.get(link.href)
@@ -63,5 +63,5 @@ require('node:vm').runInContext(code,dom.getInternalVMContext())
    assert(Buffer.from(await blob.arrayBuffer()).equals(fs.readFileSync('dist/'+file)),file)
   }
  }
- console.log("Verified 35 offline download links across 7 versions")
+ console.log("Verified 21 offline download links across 7 versions")
 })().finally(()=>w.close())

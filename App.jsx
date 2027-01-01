@@ -47,22 +47,17 @@ function Download({file,children,...props}){
  const url=typeof embeddedFile==='function'?embeddedFile(file):file
  return <a key={file} {...props} href={url} download={file.split('/').pop()}>{children}</a>
 }
-function Sidebar({d,choose,shown,clear}){
- const t=useT(),langLabel={zh:'套',en:'designs',ja:'件'}[useContext(Language)]
- return <aside>
+function DesignSwitch({d,choose,shown,clear}){
+ const t=useT()
+ return <div className="designSwitch">
   <div id="familySwitch" role="group" aria-label={t('种植方式')}>{modes.map((mode,i)=><button key={mode} id={i?'hydroChoice':'soilChoice'} aria-pressed={mode===d.mode} onClick={()=>choose(shown.find(x=>x.mode===mode)||designs.find(x=>x.mode===mode))}>
    <svg viewBox="0 0 24 24"><path d={i?'M12 2c-2 4-7 8-7 12a7 7 0 0 0 14 0c0-4-5-8-7-12Z M9 14q0 3 3 3':'M12 14v-2C12 7 15 4 21 4c0 5-3 8-9 8M12 13C12 9 9 6 3 6c0 5 3 7 9 7M5 16h14l-2 5H7z'}/></svg>{t(mode)}
   </button>)}</div>
-  <div className="row"><h2>{t('设计版本')}</h2><small>{shown.length} / {designs.length} {langLabel}</small></div>
-  <div id="versions">{shown.filter(x=>x.mode===d.mode).sort((a,b)=>+b.v- +a.v).map(x=><button key={x.key} aria-pressed={x===d} onClick={()=>choose(x)}>
+  <div id="versions" role="group" aria-label={t('设计版本')}>{shown.filter(x=>x.mode===d.mode).sort((a,b)=>+b.v- +a.v).map(x=><button key={x.key} aria-pressed={x===d} onClick={()=>choose(x)}>
    <Model d={x} mini/><span><b>{t(x.name)}</b><small>v{x.v} · {x.rows.length} {t('项')}</small></span>
   </button>)}</div>
   {shown.length!==designs.length&&<button className="clear" onClick={clear}>{t('清除筛选')}</button>}
-  <section className="sidefoot"><h3>{t('当前版本')} · v{d.v}</h3>
-   <Download file={'cad/'+d.key+'.step'}>{t('整机')} STEP ↓</Download><Download file={'bom/'+d.key+'.csv'}>{t('物料清单')} CSV ↓</Download>
-   <a href={link('feedback',d)}>{t('反馈此设计')} ↗</a><p>{t('太平洋西北地区')}<br/>{t('山葵庭院种植项目')}</p>
-  </section>
- </aside>
+ </div>
 }
 function Summary({d,part,setPart,focus}){
  const t=useT()
@@ -310,13 +305,13 @@ function App(){
  <nav aria-label={t('工作区')}>{Object.entries(tabs).map(([id,label])=><button key={id} data-tab={id} aria-pressed={page===id} onClick={()=>{clear();location.hash=link(id,d)}}>{t(label)}</button>)}</nav>
  <Picker className="language" aria-label="Language / 语言 / 言語" value={lang} onValueChange={chooseLanguage}><option value="zh">{'中文'}</option><option value="ja">{'日本語'}</option><option value="en">English</option></Picker>
  {contact.repo&&<a className="db" href={contact.repo} target="_blank" rel="noreferrer">GitHub ↗</a>}</header>
- {page==='home'||page==='iot'?<main className="landing">{page==='home'?<Home {...{d,openRow}}/>:<IoT openRow={openRow}/>}<footer><Download file="LICENSE">MIT License ↓</Download> · {t('本站代码及原创设计采用 MIT 许可，第三方资料归原权利人所有。')}</footer></main>:<div className={page==='pod'?'layout':'reading '+page}>{page==='pod'&&<Sidebar {...{d,page,choose,shown,clear}}/>}
- <main><small id="kicker">WASABI POD　 /　 PACIFIC NORTHWEST</small>
+ {page==='home'||page==='iot'?<main className="landing">{page==='home'?<Home {...{d,openRow}}/>:<IoT openRow={openRow}/>}<footer><Download file="LICENSE">MIT License ↓</Download> · {t('本站代码及原创设计采用 MIT 许可，第三方资料归原权利人所有。')}</footer></main>:<div className={'reading '+page}>
+ <main>{page==='pod'?<DesignSwitch {...{d,choose,shown,clear}}/>:<small id="kicker">WASABI POD　 /　 PACIFIC NORTHWEST</small>}
  {page==='plants'?<Plants/>:page==='research'?<Research/>:page==='feedback'?<Feedback key={d.key} d={d}/>:page==='compare'?<Compare d={d}/>:<>
  <div className="titlebar"><h1>{t(d.name)} <em>v{d.v}</em></h1><small>{t(d.mode)}　/　{t('双盆')}　/　{t('试制前设计')}</small></div>
  <div className="config"><input type="search" aria-label={t('搜索全部设计')} placeholder={t('搜索设计、部件、型号')} value={q} onChange={e=>refine(e.target.value,part)}/>
  <Picker aria-label={t('部件分类')} value={part} onValueChange={next=>refine(q,next)}><option value="">{t('全部部件')}</option>{groups.map(g=><option key={g} value={g}>{t(g)}</option>)}</Picker>
- <a href={link('plants',d)}>{t('种苗采购')} ↗</a><Download id="cad" file={'cad/'+d.key+'.step'}>{t('下载')} STEP ↓</Download><Download file={'bom/'+d.key+'.csv'}>{t('清单')} CSV ↓</Download></div>
+ <a href={link('plants',d)}>{t('种苗采购')} ↗</a><Download id="cad" file={'cad/'+d.key+'.step'}>{t('下载')} STEP ↓</Download><Download file={'bom/'+d.key+'.csv'}>{t('清单')} CSV ↓</Download><a href={link('feedback',d)}>{t('反馈此设计')} ↗</a></div>
  {rows.length?<><Summary d={d} part={part} setPart={t=>refine(q,t)} focus={rows.length===1?rows[0].id:''}/><Materials key={d.key} d={d} rows={rows}/></>:
  <div className="tools">{t('当前筛选没有匹配物料。')}<button onClick={clear}>{t('清除筛选')}</button></div>}
  </>}
