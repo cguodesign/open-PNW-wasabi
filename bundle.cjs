@@ -21,7 +21,11 @@ for(const f of files){
  fs.mkdirSync(path.dirname('dist/'+f),{recursive:true})
  fs.copyFileSync(f,'dist/'+f)
 }
-fs.writeFileSync('dist/index.html',fs.readFileSync('index.html','utf8').replace('<link rel="stylesheet" href="controls.css">',''))
-fs.writeFileSync('dist/style.css',fs.readFileSync('style.css','utf8')+'\n'+fs.readFileSync('controls.css','utf8'))
+const css=fs.readFileSync('style.css','utf8')+'\n'+fs.readFileSync('controls.css','utf8')
+const revision=require('node:crypto').createHash('sha256').update(css).digest('hex').slice(0,12)
+fs.writeFileSync('dist/style.css',css)
+fs.writeFileSync('dist/index.html',fs.readFileSync('index.html','utf8')
+ .replace('<link rel="stylesheet" href="controls.css">','')
+ .replace('href="style.css"','href="style.css?v='+revision+'"'))
 fs.writeFileSync('dist/.nojekyll','')
 console.log('dist ready:',keys.length,'models')
