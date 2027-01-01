@@ -1246,5 +1246,53 @@
   "以下是设计用途。选择部件可查看模型、适用版本和采购清单。": {
     "en": "These are intended functions. Select a part to see its model, compatible designs and materials list.",
     "ja": "各部品の設計上の用途です。部品を選ぶとモデル、対応する設計、部品表を確認できます。"
+  },
+  "更新记录": {
+    "en": "Changelog",
+    "ja": "更新履歴"
+  },
+  "近期更新": {
+    "en": "Latest updates",
+    "ja": "最近の更新"
+  },
+  "查看全部更新": {
+    "en": "View all updates",
+    "ja": "更新履歴をすべて見る"
+  },
+  "网站": {
+    "en": "Website",
+    "ja": "サイト"
+  },
+  "首页和各页页脚新增更新记录入口，方便按日期查看全站变化。": {
+    "en": "The homepage and every page footer now link to a dated history of changes across the site.",
+    "ja": "ホームと各ページのフッターから、サイト全体の更新履歴を日付別に確認できるようになりました。"
+  },
+  "新增 31 条监测与水路部件的用途说明，可按用途搜索并查看对应模型。": {
+    "en": "Search 31 monitoring and water system parts by function and open available models.",
+    "ja": "監視・給水部品31件に用途の説明を追加しました。用途で検索し、対応するモデルを確認できます。"
+  },
+  "STEP 和 CSV 下载文件名加入设计版本号，方便区分不同版本。": {
+    "en": "STEP and CSV filenames now include the design version so downloads are easier to tell apart.",
+    "ja": "STEPとCSVのファイル名に設計バージョンを追加し、ダウンロードしたファイルを区別しやすくしました。"
+  },
+  "灌溉与告警软件通过 37 项离线测试，实机联网尚未验证。": {
+    "en": "The irrigation and alert software passed 37 offline tests. Network operation on physical hardware remains unverified.",
+    "ja": "灌水・警報ソフトウェアがオフラインテスト37件に合格しました。実機での通信は未検証です。"
+  },
+  "整理了 28 条研究资料，支持按分类和关键词查找，并提供原文链接。": {
+    "en": "The research index now links to 28 sources, searchable by category and keyword.",
+    "ja": "研究資料28件を分類とキーワードで検索し、原文へのリンクをたどれるようにしました。"
+  },
+  "首批公开 7 套土培和水培设计，支持对比版本、查看 3D 模型和下载物料清单。": {
+    "en": "Published seven soil and hydroponic designs with version comparisons, 3D models and downloadable materials lists.",
+    "ja": "土耕・水耕の設計7件を公開しました。バージョン比較、3Dモデルの閲覧、部品表のダウンロードに対応しています。"
+  },
+  "汇总两家山葵种苗供应商的采购链接。": {
+    "en": "Added direct links to two wasabi plant suppliers.",
+    "ja": "わさび苗の販売元2社へのリンクをまとめました。"
+  },
+  "网站首次访问默认显示英文，可随时切换中文或日文。": {
+    "en": "The site now opens in English on first visit. Chinese and Japanese remain available in the language menu.",
+    "ja": "初回表示を英語に変更しました。言語メニューで中国語や日本語に切り替えられます。"
   }
 }

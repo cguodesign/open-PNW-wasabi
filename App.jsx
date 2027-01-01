@@ -19,7 +19,7 @@ const matches=(q,...fields)=>q.trim().toLowerCase().split(/\s+/).every(w=>words(
 const link=(view,d)=>'#'+view+'/'+d.key
 function getRoute(){
  const [page,key]=location.hash.slice(1).split('?')[0].split('/')
- return [Object.hasOwn(tabs,page)?page:'home',designs.find(d=>d.key===key)||designs[0]]
+ return [(page==='updates'||Object.hasOwn(tabs,page))?page:'home',designs.find(d=>d.key===key)||designs[0]]
 }
 function Model({d,mini=false,focus,isolate}){
  const t=useT()
@@ -274,13 +274,45 @@ function Progress(){
  const t=useT()
  return <section className="progress">{[['已完成','整机模型与清单'],['设计中','部件与接口设计'],['待验证','实物装配与排水'],['未开始','实机联网测试']].map(([s,k])=><div key={k}><Badge state={s}/><h3>{t(k)}</h3></div>)}</section>
 }
+// Newest first. Dates refer to the public release or test in Pacific time.
+const updates=[
+ ['2027-01-01','home','首页和各页页脚新增更新记录入口，方便按日期查看全站变化。'],
+ ['2026-12-31','iot','新增 31 条监测与水路部件的用途说明，可按用途搜索并查看对应模型。'],
+ ['2026-12-31','pod','STEP 和 CSV 下载文件名加入设计版本号，方便区分不同版本。'],
+ ['2026-12-31','iot','灌溉与告警软件通过 37 项离线测试，实机联网尚未验证。'],
+ ['2026-12-31','research','整理了 28 条研究资料，支持按分类和关键词查找，并提供原文链接。'],
+ ['2026-12-31','compare','首批公开 7 套土培和水培设计，支持对比版本、查看 3D 模型和下载物料清单。'],
+ ['2026-12-31','plants','汇总两家山葵种苗供应商的采购链接。'],
+ ['2026-12-31','home','网站首次访问默认显示英文，可随时切换中文或日文。']
+]
+function UpdateDate({day}){
+ const lang=useContext(Language)
+ return <time dateTime={day}>{new Intl.DateTimeFormat(lang,{dateStyle:'long',timeZone:'UTC'}).format(new Date(day))}</time>
+}
+function Updates({d,preview=false}){
+ const t=useT()
+ const items=preview?updates.slice(0,2):updates
+ return <section className="changeLog">
+ {preview?<div className="row"><h2>{t('近期更新')}</h2><a href={link('updates',d)}>{t('查看全部更新')} →</a></div>:<h1>{t('更新记录')}</h1>}
+ {[...new Set(items.map(([day])=>day))].map(day=><div className="changeDay" key={day}>
+  <UpdateDate day={day}/>
+  <ul>{items.filter(([date])=>date===day).map(([,target,message])=><li key={message}>
+   <a href={link(target,d)}>{t(target==='home'?'网站':tabs[target])} ↗</a><span>{t(message)}</span>
+  </li>)}</ul>
+ </div>)}
+ </section>
+}
+function SiteFooter({d}){
+ const t=useT()
+ return <footer><a className="logLink" href={link('updates',d)}>{t('更新记录')} →</a><span><Download file="LICENSE">MIT License ↓</Download> · {t('本站代码及原创设计采用 MIT 许可，第三方资料归原权利人所有。')}</span></footer>
+}
 function Home({openRow,d}){
  const t=useT()
  return <><img className="valley" src="valley.webp" alt={t('太平洋西北地区')}/>
  <section className="intro"><h1>{t('山葵庭院。')}<br/>{t('从一个部件开始。')}</h1>
  <div><p>{t('我们为太平洋西北地区的庭院设计了双盆种植架。这里整理了 7 套设计、95 个部件条目和 28 条研究资料，供你按庭院条件挑选和改造。')}</p>
  <button className="black" onClick={()=>document.getElementById('gallery').scrollIntoView({behavior:'smooth'})}>{t('浏览部件')} ↓</button> <a href={link('iot',d)}>IoT ↗</a></div></section>
- <Progress/><Gallery openRow={openRow}/></>
+ <Progress/><Updates d={d} preview/><Gallery openRow={openRow}/></>
 }
 function IoT(){
  const lang=useContext(Language),t=useT()
@@ -336,9 +368,9 @@ function App(){
  <nav aria-label={t('工作区')}>{Object.entries(tabs).map(([id,label])=><button key={id} data-tab={id} aria-pressed={page===id} onClick={()=>{clear();location.hash=link(id,d)}}>{t(label)}</button>)}</nav>
  <Picker className="language" aria-label="Language / 语言 / 言語" value={lang} onValueChange={chooseLanguage}><option value="zh">{'中文'}</option><option value="ja">{'日本語'}</option><option value="en">English</option></Picker>
  {contact.repo&&<a className="db" href={contact.repo} target="_blank" rel="noreferrer">GitHub ↗</a>}</header>
- {page==='home'?<main className="landing"><Home {...{d,openRow}}/><footer><Download file="LICENSE">MIT License ↓</Download> · {t('本站代码及原创设计采用 MIT 许可，第三方资料归原权利人所有。')}</footer></main>:<div className={'reading '+page}>
+ {page==='home'?<main className="landing"><Home {...{d,openRow}}/><SiteFooter d={d}/></main>:<div className={'reading '+page}>
  <main>{page==='pod'?<DesignSwitch {...{d,choose,shown,clear}}/>:<small id="kicker">WASABI POD　 /　 PACIFIC NORTHWEST</small>}
- {page==='iot'?<><IoT/><Gallery iot openRow={openRow}/></>:page==='plants'?<Plants/>:page==='research'?<Research/>:page==='feedback'?<Feedback key={d.key} d={d}/>:page==='compare'?<Compare d={d}/>:<>
+ {page==='updates'?<Updates d={d}/>:page==='iot'?<><IoT/><Gallery iot openRow={openRow}/></>:page==='plants'?<Plants/>:page==='research'?<Research/>:page==='feedback'?<Feedback key={d.key} d={d}/>:page==='compare'?<Compare d={d}/>:<>
  <div className="titlebar"><h1>{t(d.name)} <em>v{d.v}</em></h1><small>{t(d.mode)}　/　{t('双盆')}　/　{t('试制前设计')}</small></div>
  <div className="config"><input type="search" aria-label={t('搜索全部设计')} placeholder={t('搜索设计、部件、型号')} value={q} onChange={e=>refine(e.target.value,part)}/>
  <Picker aria-label={t('部件分类')} value={part} onValueChange={next=>refine(q,next)}><option value="">{t('全部部件')}</option>{groups.map(g=><option key={g} value={g}>{t(g)}</option>)}</Picker>
@@ -346,7 +378,7 @@ function App(){
  {rows.length?<><Summary d={d} part={part} setPart={t=>refine(q,t)} focus={rows.length===1?rows[0].id:''}/><Materials key={d.key} d={d} rows={rows}/></>:
  <div className="tools">{t('当前筛选没有匹配物料。')}<button onClick={clear}>{t('清除筛选')}</button></div>}
  </>}
- <footer><Download file="LICENSE">MIT License ↓</Download> · {t('本站代码及原创设计采用 MIT 许可，第三方资料归原权利人所有。')}</footer>
+ <SiteFooter d={d}/>
  </main></div>}</Language.Provider>
 }
 createRoot(document.getElementById('root')).render(<App/>)
