@@ -43,9 +43,11 @@ function Model({d,mini=false,focus,isolate}){
   </div></>}
  </div>
 }
-function Download({file,children,...props}){
+function Download({file,design,format,children,...props}){
+ const name=design?design.key+'-v'+design.v+'.'+format:file
+ if(design)file=(format==='step'?'cad/':'bom/')+design.key+'.'+format
  const url=typeof embeddedFile==='function'?embeddedFile(file):file
- return <a key={file} {...props} href={url} download={file.split('/').pop()}>{children}</a>
+ return <a key={file} {...props} href={url} download={name} title={name}>{children}</a>
 }
 function DesignSwitch({d,choose,shown,clear}){
  const t=useT()
@@ -103,7 +105,7 @@ function Compare({d}){
    {designs.filter(other=>other!==(i?base:d)).map(other=><option key={other.key} value={other.key}>{t(other.name)} · v{other.v}</option>)}
   </Picker>
   <Model key={x.key} d={x}/><p>{t(x.note)}</p>
-  <div className="fileLinks"><Download file={'cad/'+x.key+'.step'}>{t('整机')} STEP ↓</Download><Download file={'bom/'+x.key+'.csv'}>{t('清单')} CSV ↓</Download></div>
+  <div className="fileLinks"><Download design={x} format="step">{t('整机')} STEP ↓</Download><Download design={x} format="csv">{t('清单')} CSV ↓</Download></div>
  </section>)}</div>
  <div className="scroll"><table><thead><tr><th>{t('部件')}</th><th>{t('基准')} USD</th><th>{t('当前')} USD</th><th>{t('当前')} − {t('基准')}</th></tr></thead><tbody>
  {[...groups,'合计'].map(g=>{
@@ -196,7 +198,7 @@ function PartDetail({p,close,openRow,entry:initial}){
  <p><Badge state={mesh?'待验证':'设计中'}/> {t(mesh?'模型为装配示意，尺寸与安装仍待验证。':'清单已列出，暂无独立几何。')}</p>
  <div className="row"><b>{r.qty} {r.unit==='条'?t('根'):t(r.unit)}</b><b>{usd(+r.USD)} · {t(grades[r.basis])}</b></div>
  <p>{t('价格依据')} · {r.as_of}</p>
- <div className="fileLinks"><Download file={'cad/'+d.key+'.step'}>{t('整机')} STEP ↓</Download><Download file={'bom/'+d.key+'.csv'}>{t('清单')} CSV ↓</Download></div>
+ <div className="fileLinks"><Download design={d} format="step">{t('整机')} STEP ↓</Download><Download design={d} format="csv">{t('清单')} CSV ↓</Download></div>
  <button className="black" onClick={()=>openRow(d,r)}>{t('在整机中查看')} ↗</button>
  <a href={r.url||'https://www.google.com/search?q='+encodeURIComponent(t(r.item))} target="_blank" rel="noreferrer">{t(r.url?(r.basis==='E'?'询价参考':'供应商'):'搜索材料')} ↗</a></div></div>
  <h3>{t('移装候选')}</h3>
@@ -315,7 +317,7 @@ function App(){
  <div className="titlebar"><h1>{t(d.name)} <em>v{d.v}</em></h1><small>{t(d.mode)}　/　{t('双盆')}　/　{t('试制前设计')}</small></div>
  <div className="config"><input type="search" aria-label={t('搜索全部设计')} placeholder={t('搜索设计、部件、型号')} value={q} onChange={e=>refine(e.target.value,part)}/>
  <Picker aria-label={t('部件分类')} value={part} onValueChange={next=>refine(q,next)}><option value="">{t('全部部件')}</option>{groups.map(g=><option key={g} value={g}>{t(g)}</option>)}</Picker>
- <a href={link('plants',d)}>{t('种苗采购')} ↗</a><Download id="cad" file={'cad/'+d.key+'.step'}>{t('下载')} STEP ↓</Download><Download file={'bom/'+d.key+'.csv'}>{t('清单')} CSV ↓</Download><a href={link('feedback',d)}>{t('反馈此设计')} ↗</a></div>
+ <a href={link('plants',d)}>{t('种苗采购')} ↗</a><Download id="cad" design={d} format="step">{t('下载')} STEP ↓</Download><Download design={d} format="csv">{t('清单')} CSV ↓</Download><a href={link('feedback',d)}>{t('反馈此设计')} ↗</a></div>
  {rows.length?<><Summary d={d} part={part} setPart={t=>refine(q,t)} focus={rows.length===1?rows[0].id:''}/><Materials key={d.key} d={d} rows={rows}/></>:
  <div className="tools">{t('当前筛选没有匹配物料。')}<button onClick={clear}>{t('清除筛选')}</button></div>}
  </>}

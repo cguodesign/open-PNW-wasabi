@@ -56,7 +56,10 @@ require('node:vm').runInContext(code,dom.getInternalVMContext())
   
   assert.equal(links.length,3)
   for(const link of links){
-   const file=link.download==='LICENSE'?'LICENSE':(link.download.endsWith('.step')?'cad/':'bom/')+link.download
+   const version=w.document.querySelector('h1 em').textContent
+   const ext=link.download.endsWith('.step')?'step':'csv'
+   const file=link.download==='LICENSE'?'LICENSE':(ext==='step'?'cad/':'bom/')+key+'.'+ext
+   if(file!=='LICENSE')assert.equal(link.download,key+'-'+version+'.'+ext)
    const blob=blobs.get(link.href)
    assert(blob)
    assert(file==='LICENSE'||file.includes('/'+key+'.'))

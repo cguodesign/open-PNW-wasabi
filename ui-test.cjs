@@ -61,7 +61,7 @@ async function input(s,value){
  assert.equal(all('.partCard').length,9)
  await click('.partCard')
  await choose('dialog .picker','nest')
- assert.equal(all('dialog a[download]').length,2)
+ assert.deepEqual(all('dialog a[download]').map(a=>a.download),['nest-v0.24.step','nest-v0.24.csv'])
  await click('dialog .black')
  assert.equal(all('tbody tr').length,1)
  await click('nav [data-tab=iot]')
@@ -88,8 +88,8 @@ async function input(s,value){
  assert(!$('aside'))
  await choose('.pair section:first-child .picker','dry')
  await choose('.pair section:last-child .picker','lean')
- assert.equal($('.pair section:first-child a').download,'dry.step')
- assert.equal($('.pair section:last-child a').download,'lean.step')
+ assert.equal($('.pair section:first-child a').download,'dry-v0.17.step')
+ assert.equal($('.pair section:last-child a').download,'lean-v0.23.step')
  assert.equal(all('.pair canvas').length,2)
  assert.equal(all('tbody tr').length,7)
  await click('nav [data-tab=research]')
@@ -113,8 +113,9 @@ async function input(s,value){
   w.location.hash='#pod/'+k;await wait()
   assert.equal(all('a[download]').length,3)
   for(const a of all('a[download]')){
-   assert.equal(a.download,a.getAttribute('href').split('/').pop())
-   if(a.download==='LICENSE')continue
+   if(a.getAttribute('href')==='LICENSE'){assert.equal(a.download,'LICENSE');continue}
+   const version=$('h1 em').textContent
+   assert.equal(a.download,k+'-'+version+'.'+a.getAttribute('href').split('.').pop())
    const path=new URL(a.href).pathname
    assert(path.startsWith('/open-PNW-wasabi/'))
    assert(fs.existsSync('dist/'+path.slice('/open-PNW-wasabi/'.length)))
