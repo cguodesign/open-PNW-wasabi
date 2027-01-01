@@ -24,7 +24,7 @@ button:disabled{opacity:.55;cursor:default}input[type=checkbox]{accent-color:var
 table{border-collapse:collapse;width:100%;font-size:13px}th{position:sticky;top:0;background:#eff3eb;color:#415a4d;text-align:left;font-weight:550;white-space:nowrap;z-index:1}th,td{padding:12px 13px}td{border-top:1px solid #e8ece5;max-width:430px;overflow-wrap:anywhere}td:first-child{font-weight:600;white-space:nowrap}#list tr{cursor:pointer}tbody tr:hover{background:#f3f7ef}
 #list td:nth-child(3){min-width:190px}#list td:nth-child(2),#list td:nth-child(7){white-space:nowrap}#list td:nth-child(6){font-weight:650}
 .n{text-align:right;white-space:nowrap}.est,#failure{color:var(--gold)}.scroll+p{margin-top:10px}
-#familySwitch{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:4px;background:#edf2eb;border-radius:24px}
+#familySwitch{display:grid;flex:none;grid-template-columns:repeat(2,minmax(0,1fr));width:216px;max-width:100%;gap:3px;padding:4px;background:#edf2eb;border-radius:24px}
 #familySwitch button{display:flex;gap:6px;align-items:center;justify-content:center;font-size:15px;font-weight:600;min-height:36px;padding:0 14px;border-radius:20px;color:#445d50}
 #familySwitch svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8}
 #familySwitch button:hover{background:#edf3e9}
@@ -103,7 +103,8 @@ header{gap:2vw;flex-wrap:wrap}
 .db{margin-left:0}
 footer{margin-top:34px;border-top:1px solid var(--rule);padding-top:14px}
 :lang(en) #groups{grid-template-columns:repeat(auto-fit,minmax(175px,1fr))}
-:lang(en) #familySwitch button{font-size:13px}
+:lang(en) #familySwitch{width:280px}
+:lang(en) #familySwitch button{font-size:13px;padding:0 8px}
 @media(max-width:1120px){
 nav{order:3;width:100%;overflow:auto;gap:20px}
 nav button{white-space:nowrap;padding:8px 0}
@@ -120,7 +121,8 @@ html:lang(ja) .materials td:first-child::after{content:'購入済み'}
 body{background:#fff;color:#161b18;font-family:"Helvetica Neue",Arial,"PingFang SC",sans-serif}
 header{margin:18px auto 32px;padding:7px 10px 7px 21px;background:#1d201e;box-shadow:0 5px 20px #15241a20;border-radius:42px;min-height:54px;gap:22px;width:fit-content;max-width:95%;justify-content:center}
 header .brand{font:600 17px/1.2 "Helvetica Neue",sans-serif;color:#fff;letter-spacing:-.6px;gap:6px}
-.brand img{width:23px}
+.brand img{width:30px;height:auto;flex:none}
+header .brand i{font:600 .7em/1 sans-serif;letter-spacing:.09em;margin-left:2px}
 header .brand:hover{text-decoration:none}
 header nav{gap:18px}
 header nav button{font-weight:400;font-size:14px;color:#d2d6d1;white-space:nowrap;padding:6px 0;border:0}
@@ -189,6 +191,7 @@ header nav{order:3;width:100%;justify-content:flex-start;overflow-x:auto}
 @media(max-width:550px){
 header{padding:10px 12px;gap:6px}
 header .brand{font-size:14px}
+.brand img{width:25px}
 header .db{font-size:11px;padding:6px 9px}
 header .language{font-size:12px;padding:5px}
 header nav{gap:16px}

@@ -92,11 +92,11 @@ header button.language:is(:hover,[data-state=open]){background:#414b43;border-co
 
 .pod h1{margin:0;font-size:clamp(26px,3vw,40px)}
 .designSwitch{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-bottom:20px;border-bottom:1px solid var(--rule);margin-bottom:24px}
-#versions{flex:1;display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px}
-#versions button{display:flex;align-items:center;text-align:left;gap:9px;padding:7px 10px;border:1px solid transparent;border-radius:12px;min-width:0}
+#versions{flex:1;min-width:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:1fr;gap:8px}
+#versions button{min-height:70px;display:flex;align-items:center;text-align:left;gap:9px;padding:7px 10px;border:1px solid transparent;border-radius:12px;min-width:0}
 #versions button:hover{background:var(--control-hover)}
 #versions button[aria-pressed=true]{background:#f1f6ef;border-color:#abc4ae}
-#versions span{display:grid;gap:2px;line-height:1.3;overflow-wrap:anywhere}
+#versions span{min-width:0;display:grid;gap:2px;line-height:1.3;overflow-wrap:anywhere}
 #versions b{font-size:13px;font-weight:600}
 #versions small{font-size:12px}
 #versions .mini{width:40px;height:46px}
@@ -110,7 +110,28 @@ header button.language:is(:hover,[data-state=open]){background:#414b43;border-co
  #versions .mini{width:30px;height:36px}
  .designSwitch{padding-bottom:12px;margin-bottom:16px}
 }
+@media(min-width:761px) and (max-width:920px),(min-width:1101px) and (max-width:1250px){
+ #versions .mini{display:none}
+}
 @media(max-width:460px){
  #versions .mini{display:none}
  #versions button{padding:8px}
+}
+
+@media(min-width:731px){
+ .materials table{table-layout:fixed;min-width:800px}
+ .materials th:nth-child(1){width:max(84px,7%)}
+ .materials th:nth-child(2){width:14%}
+ .materials th:nth-child(4){width:10%}
+ .materials th:nth-child(5){width:12%}
+ .materials th:nth-child(6){width:16%}
+ .materials th:nth-child(7){width:14%}
+ .materials td{min-width:0;white-space:normal}
+ .materials td:nth-child(5){white-space:nowrap}
+ .materials th,.materials td{padding-inline:clamp(8px,1vw,13px)}
+ .materials td{height:72px}
+ .figures>p{min-height:3.1em}
+}
+@media(max-width:580px){
+ #versions button{min-height:88px}
 }
