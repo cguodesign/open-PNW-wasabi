@@ -1294,5 +1294,85 @@
   "网站首次访问默认显示英文，可随时切换中文或日文。": {
     "en": "The site now opens in English on first visit. Chinese and Japanese remain available in the language menu.",
     "ja": "初回表示を英語に変更しました。言語メニューで中国語や日本語に切り替えられます。"
+  },
+  "v0.27 共用监测板": {
+    "en": "v0.27 shared monitoring board",
+    "ja": "v0.27 共通監視基板"
+  },
+  "土培和水培两套固件均已编译，尚未上板。61 项离线软件测试通过，供电和传感器仍待实测。": {
+    "en": "Both firmware variants compile. All 61 offline software tests passed. Neither build has run on the board yet, and power and sensors still need bench tests.",
+    "ja": "土耕・水耕用の両ファームウェアをビルドし、オフラインのソフトウェアテスト61件に合格しました。実機での動作、電源、センサーは未検証です。"
+  },
+  "共用 XIAO ESP32C3、SHT40 和两支根温探头。监测板只记录数据，不控制水泵，也不联网。": {
+    "en": "Both designs use a XIAO ESP32C3, an SHT40 and two root temperature probes. The board logs readings locally. It has no pump control or network connection.",
+    "ja": "XIAO ESP32C3、SHT40、根域温度プローブ2本を共用します。基板は測定値をローカルに記録し、ポンプ制御やネット通信は行いません。"
+  },
+  "约每 5 分钟唤醒一次。由 3 节 AA 电池供电，人工检查和浇水，不测土壤湿度。": {
+    "en": "Wakes about every 5 minutes on three AA batteries. Check and water by hand. Soil moisture is not measured.",
+    "ja": "単3電池3本で約5分ごとに起動します。土壌水分は測定せず、点検と水やりは手動です。"
+  },
+  "约每 5 秒采样。独立 5 V 供电，3 节 AA 电池仅为监测备电。另有 4 支探头测管壁温度，无法直接测量水温或流量。": {
+    "en": "Samples about every 5 seconds on a separate 5 V supply. Three AA cells back up monitoring only. Four extra probes measure pipe surfaces. Water temperature and flow are not measured directly.",
+    "ja": "専用5 V電源で約5秒ごとに測定します。単3電池3本は監視用の予備です。追加の4本は配管表面の温度を測り、水温や流量は直接測定しません。"
+  },
+  "核对外部电源的电压范围，测试主备供电切换。": {
+    "en": "Check the input voltage range and test switchover to backup power.",
+    "ja": "入力電圧の範囲と予備電源への切り替えを確認します。"
+  },
+  "用模拟信号核对 H14 只读接口，确认它与 H13 水泵保护相互独立。": {
+    "en": "Test the H14 read-only interface with simulated signals and verify isolation from H13 pump protection.",
+    "ja": "模擬信号でH14の読み取り専用入力を確認し、H13のポンプ保護からの独立性を検証します。"
+  },
+  "逐支确认探头位置，检查断电后能否恢复本地记录。": {
+    "en": "Map each probe to its location and check log recovery after a power loss.",
+    "ja": "各プローブと設置位置を対応付け、停電後に記録を復元できるか確認します。"
+  },
+  "监测部件清单": {
+    "en": "Monitoring parts list",
+    "ja": "監視部品表"
+  },
+  "以下为已公开的 7 套整机设计中的部件。v0.27 的监测配置另列于上方。": {
+    "en": "The parts below belong to the seven published rack designs. The v0.27 monitoring configurations are listed separately above.",
+    "ja": "以下は公開済みの架台7設計の部品です。v0.27の監視構成は上に別記しています。"
+  },
+  "v0.27 共用监测板新增土培和水培配置对照及部件清单。两套固件已编译，尚未上板。": {
+    "en": "Compare the v0.27 soil and hydroponic monitoring configurations and download their parts list. Both builds compile and await board tests.",
+    "ja": "v0.27共通監視基板の土耕・水耕比較と部品表を追加しました。両ファームウェアはビルド済みで、実機試験はこれからです。"
+  },
+  "v0.26 统一双盆离线回放记录，覆盖土培巡检和双路水培故障。回放使用合成数据。": {
+    "en": "v0.26 introduced a shared offline replay format for soil checks and dual-loop hydroponic faults using synthetic data.",
+    "ja": "v0.26では土耕の点検と水耕の2系統の異常を、合成データで再生する記録形式を統一しました。"
+  },
+  "v0.25 折弯水培架为 v0.27 水培版提供机械基础，保留双路独立循环和备用增氧。": {
+    "en": "The v0.25 folded-frame rack underpins the v0.27 hydroponic design, with two independent loops and backup aeration.",
+    "ja": "v0.27の水耕用架台はv0.25の曲げ加工式で、独立した2系統の循環と予備の曝気を維持しています。"
+  },
+  "防护盒与信号线": {
+    "en": "Enclosure and signal cable kit",
+    "ja": "保護ケースと信号線"
+  },
+  "SHT40 冠层温湿度传感器": {
+    "en": "SHT40 canopy temperature and humidity sensor",
+    "ja": "SHT40 群落上部の温湿度センサー"
+  },
+  "MSE18B20D 温度探头与接头": {
+    "en": "MSE18B20D temperature probe and connector",
+    "ja": "MSE18B20D 温度プローブとコネクター"
+  },
+  "共用监测底板与时钟": {
+    "en": "Carrier board and clock",
+    "ja": "共通ベース基板と時計"
+  },
+  "通风防溅罩": {
+    "en": "Ventilated splash shield",
+    "ja": "通気式防滴カバー"
+  },
+  "监测电源模块与 3 节 AA 电池": {
+    "en": "Monitor supply kit with three AA cells",
+    "ja": "監視用電源と単3電池3本"
+  },
+  "独立 5 V 适配器与进线": {
+    "en": "Dedicated 5 V adapter and cable",
+    "ja": "専用5 Vアダプターとケーブル"
   }
 }

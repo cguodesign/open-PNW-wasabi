@@ -229,6 +229,9 @@ function Gallery({openRow,iot=false}){
  const t=useT()
  const [q,setQ]=useState(''),[cat,setCat]=useState(''),[scope,setScope]=useState(''),[status,setStatus]=useState(''),[version,setVersion]=useState('')
  const [selected,pick]=useState(null),[limit,more]=useState(12)
+ const current=iot&&(!version||version==='monitor27')&&(!cat||cat==='监测')&&(!status||status==='设计中')
+  ?monitorParts.filter(([id,name,soil])=>(!scope||(['multi','both'].includes(scope)&&soil))&&matches(q,id,name,'v0.27','监测','水培',soil?'土培':''))
+  :[]
  const found=inventoryList.filter(p=>{
   const entry=version?p.entries.find(e=>e.d.key===version):null
   return (!cat||p.category===cat)&&(!version||entry)&&(!status||status===(entry?(entry.mesh?'待验证':'设计中'):p.status))&&
@@ -244,16 +247,18 @@ function Gallery({openRow,iot=false}){
  <div><p>{t('从 v0.17 土培改为 v0.24 水培，45 项非承重配件中有 9 项列为直接移装候选。两份名单并不相同。')}</p>
  <button onClick={()=>chooseScope('nest')}>{t('查看移装候选')} ↘</button></div></section>}
  <section id="gallery">{!iot&&<small>02　/　COMPONENTS</small>}
- <div className="row"><h2>{t(iot?'监测与水路部件':'部件图廊')} <sup>{found.length}</sup></h2><input type="search" placeholder={t('搜索设计、部件、型号')} aria-label={t('搜索全部设计')} value={q} onChange={e=>setQ(e.target.value)}/></div>
+ <div className="row"><h2>{t(iot?'监测与水路部件':'部件图廊')} <sup>{found.length+current.length}</sup></h2><input type="search" placeholder={t('搜索设计、部件、型号')} aria-label={t('搜索全部设计')} value={q} onChange={e=>setQ(e.target.value)}/></div>
  <div className="tools galleryTools">
  <Picker aria-label={t('部件分类')} value={cat} onValueChange={next=>setCat(next)}><option value="">{t('全部部件')}</option>{groups.filter(g=>!iot||iotParts.some(p=>p.category===g)).map(g=><option key={g} value={g}>{t(g)}</option>)}</Picker>
- <Picker aria-label={t('设计版本')} value={version} onValueChange={next=>setVersion(next)}><option value="">{t('全部版本')}</option>{designs.map(d=><option key={d.key} value={d.key}>v{d.v} · {t(d.mode)}</option>)}</Picker>
+ <Picker aria-label={t('设计版本')} value={version} onValueChange={next=>setVersion(next)}><option value="">{t('全部版本')}</option>{iot&&<option value="monitor27">v0.27 · {t('监测')}</option>}{designs.map(d=><option key={d.key} value={d.key}>v{d.v} · {t(d.mode)}</option>)}</Picker>
  <Picker aria-label={t('共用范围')} value={scope} onValueChange={next=>setScope(next)}><option value="">{t('共用范围')}</option><option value="all">{t('七版同名')}</option><option value="both">{t('土培和水培')}</option><option value="multi">{t('多个版本')}</option>
  {parts.pairs.map(([a,b])=><option key={b} value={b}>{t('移装候选')} · {byKey[a].v} → {byKey[b].v}{a==='shopS'?' S/H':''}</option>)}</Picker>
  <Picker aria-label={t('状态')} value={status} onValueChange={next=>setStatus(next)}><option value="">{t('全部状态')}</option>{['设计中','待验证'].map(s=><option value={s} key={s}>{t(s)}</option>)}</Picker>
  <button onClick={reset}>{t('清除筛选')}</button></div>
- <p>{t('状态按公开资料推定。有对应模型的部件待验证，仅有清单的部件标为设计中。选择版本可查看该版进度。')}</p>
- {iot&&<p>{t('以下是设计用途。选择部件可查看模型、适用版本和采购清单。')}</p>}
+ {current.length>0&&<MonitorList key={q+version} items={current} expanded={!!(q||version||cat||scope||status)}/>}
+ {current.length>0&&found.length>0&&<p className="legacyNote">{t('以下为已公开的 7 套整机设计中的部件。v0.27 的监测配置另列于上方。')}</p>}
+ {found.length>0&&<p>{t('状态按公开资料推定。有对应模型的部件待验证，仅有清单的部件标为设计中。选择版本可查看该版进度。')}</p>}
+ {iot&&found.length>0&&<p>{t('以下是设计用途。选择部件可查看模型、适用版本和采购清单。')}</p>}
  <div className={iot?'iotList':'partGrid'}>{found.slice(0,iot?found.length:limit).map(p=>{
   const entry=version?p.entries.find(e=>e.d.key===version):p.preview
   if(iot)return <button className="iotPart" key={p.k} onClick={()=>pick({p,entry})}>
@@ -266,7 +271,7 @@ function Gallery({openRow,iot=false}){
    <small>{t(p.category)} · {p.entries.length} / 7　{p.pairs.length?t('移装候选'):''}</small>
   </button>
  })}</div>
- {!found.length&&<p>{t('当前筛选没有匹配物料。')}</p>}
+ {!found.length&&!current.length&&<p>{t('当前筛选没有匹配物料。')}</p>}
  {!iot&&found.length>limit&&<button className="black more" onClick={()=>more(n=>n+12)}>{t('显示更多')}　＋</button>}
  {selected&&<PartDetail {...selected} close={()=>pick(null)} openRow={openRow}/>}</section></>
 }
@@ -276,7 +281,10 @@ function Progress(){
 }
 // Newest first. Dates refer to the public release or test in Pacific time.
 const updates=[
+ ['2027-01-01','iot','v0.27 共用监测板新增土培和水培配置对照及部件清单。两套固件已编译，尚未上板。'],
+ ['2027-01-01','iot','v0.26 统一双盆离线回放记录，覆盖土培巡检和双路水培故障。回放使用合成数据。'],
  ['2027-01-01','home','首页和各页页脚新增更新记录入口，方便按日期查看全站变化。'],
+ ['2026-12-31','iot','v0.25 折弯水培架为 v0.27 水培版提供机械基础，保留双路独立循环和备用增氧。'],
  ['2026-12-31','iot','新增 31 条监测与水路部件的用途说明，可按用途搜索并查看对应模型。'],
  ['2026-12-31','pod','STEP 和 CSV 下载文件名加入设计版本号，方便区分不同版本。'],
  ['2026-12-31','iot','灌溉与告警软件通过 37 项离线测试，实机联网尚未验证。'],
@@ -314,18 +322,43 @@ function Home({openRow,d}){
  <button className="black" onClick={()=>document.getElementById('gallery').scrollIntoView({behavior:'smooth'})}>{t('浏览部件')} ↓</button> <a href={link('iot',d)}>IoT ↗</a></div></section>
  <Progress/><Updates d={d} preview/><Gallery openRow={openRow}/></>
 }
+const monitorParts=[
+ ["M01","防护盒与信号线",1,1],
+ ["M02","SHT40 冠层温湿度传感器",1,1],
+ ["M03","XIAO ESP32C3",1,1],
+ ["M04","MSE18B20D 温度探头与接头",2,6],
+ ["M05","共用监测底板与时钟",1,1],
+ ["M06","通风防溅罩",1,1],
+ ["M07","监测电源模块与 3 节 AA 电池",1,1],
+ ["H15","独立 5 V 适配器与进线",0,1]
+]
+function MonitorList({items,expanded}){
+ const t=useT()
+ const allRows=[[t('编号'),t('部件'),t('土培'),t('水培')],...monitorParts.map(([id,name,a,b])=>[id,t(name),a,b])]
+ const rows=[allRows[0],...allRows.slice(1).filter(([id])=>items.some(r=>r[0]===id))]
+ const csv=allRows.map(row=>row.map(cell=>'"'+String(cell).replaceAll('"','""')+'"').join(',')).join('\r\n')
+
+ return <div className="monitorList">
+   <a download="monitor-v0.27.csv" href={'data:text/csv;charset=utf-8,%EF%BB%BF'+encodeURIComponent(csv)}>v0.27 · CSV ↓</a>
+   <details open={expanded}><summary>v0.27 · {t('监测部件清单')} · {items.length}</summary><table>
+    <thead><tr>{rows[0].map(x=><th key={x}>{x}</th>)}</tr></thead>
+    <tbody>{rows.slice(1).map(([id,name,a,b])=><tr key={id}><td>{id}</td><td>{name}</td><td>{a}</td><td>{b}</td></tr>)}</tbody>
+   </table></details>
+  </div>
+}
 function IoT(){
- const lang=useContext(Language),t=useT()
- const updated='2026-12-31'
- const date=new Intl.DateTimeFormat(lang,{dateStyle:'long',timeZone:'UTC'}).format(new Date(updated))
+ const t=useT()
  return <div className="iotStatus">
-  <div className="row"><h1>{t('IoT 项目进度')}</h1><small>{t('最近更新')} <time dateTime={updated}>{date}</time></small></div>
-  <section><h2>{t('当前阶段')}</h2><p>{t('灌溉与告警软件已通过 37 项离线测试。硬件还需实测，实机联网测试尚未开始。')}</p></section>
+  <div className="row"><h1>{t('IoT 项目进度')}</h1><small>{t('最近更新')} <UpdateDate day="2027-01-01"/></small></div>
+  <section><h2>{t('v0.27 共用监测板')}</h2><div><p>{t('土培和水培两套固件均已编译，尚未上板。61 项离线软件测试通过，供电和传感器仍待实测。')}</p><p>{t('共用 XIAO ESP32C3、SHT40 和两支根温探头。监测板只记录数据，不控制水泵，也不联网。')}</p></div></section>
+  <section><h2>{t('土培')} · v0.27</h2><p>{t('约每 5 分钟唤醒一次。由 3 节 AA 电池供电，人工检查和浇水，不测土壤湿度。')}</p></section>
+  <section><h2>{t('水培')} · v0.27</h2><p>{t('约每 5 秒采样。独立 5 V 供电，3 节 AA 电池仅为监测备电。另有 4 支探头测管壁温度，无法直接测量水温或流量。')}</p></section>
   <section><h2>{t('下一步')}</h2><ol>
-   <li>{t('校准水箱称重传感器，检查满箱时的读数是否稳定。')}</li>
-   <li>{t('用清水分别测量两路供水量，核对每次浇水的误差。')}</li>
-   <li>{t('在不放植物的测试台上，验证漏水或堵塞时水泵能否自动停止。')}</li>
+   <li>{t('核对外部电源的电压范围，测试主备供电切换。')}</li>
+   <li>{t('用模拟信号核对 H14 只读接口，确认它与 H13 水泵保护相互独立。')}</li>
+   <li>{t('逐支确认探头位置，检查断电后能否恢复本地记录。')}</li>
   </ol></section>
+
  </div>
 }
 
