@@ -20,7 +20,7 @@ doc.head.append=script=>{
  run(read(file))
  script.onload()
 }
-for(const s of all('script[src]'))run(read(s.getAttribute('src')))
+for(const s of all('script[src]'))run(read(s.getAttribute('src').split('?')[0]))
 const wait=()=>new Promise(r=>setTimeout(r,45))
 async function click(s){assert($(s),s);$(s).click();await wait()}
 async function choose(selector,value){
@@ -61,7 +61,10 @@ async function input(s,value){
  assert.equal(all('.partCard').length,9)
  await click('.partCard')
  await choose('dialog .picker','nest')
+ await click('.partDetail .csvOpen')
+ assert.equal(all('.csvDialog .sourceRow').length,1)
  assert.deepEqual(all('dialog a[download]').map(a=>a.download),['nest-v0.24.step','nest-v0.24.csv'])
+ await click('.csvDialog .close')
  await click('dialog .black')
  assert.equal(all('tbody tr').length,1)
  await click('nav [data-tab=iot]')
@@ -79,7 +82,8 @@ async function input(s,value){
  await input('#gallery input','漏水')
  assert.equal(all('.iotPart').length,3)
  await click('.iotPart')
- assert.equal(all('dialog a[download]').length,2)
+ assert.equal(all('dialog a[download]').length,1)
+ assert($('.partDetail .csvOpen'))
  await click('dialog .close')
  await click('nav [data-tab=pod]')
  assert.equal(all('tbody tr').length,39)
@@ -105,6 +109,9 @@ async function input(s,value){
  await choose('.pair section:last-child .picker','lean')
  assert.equal($('.pair section:first-child a').download,'dry-v0.17.step')
  assert.equal($('.pair section:last-child a').download,'lean-v0.23.step')
+ await click('.pair section:last-child .csvOpen')
+ assert.equal($('.csvDialog a').download,'lean-v0.23.csv')
+ await click('.csvDialog .close')
  assert.equal(all('.pair canvas').length,2)
  assert.equal(all('tbody tr').length,7)
  await click('nav [data-tab=research]')
@@ -126,6 +133,22 @@ async function input(s,value){
  await click('nav [data-tab=pod]')
  for(const k of ['nest','shopS','shopH','lean','garden','twin','dry']){
   w.location.hash='#pod/'+k;await wait()
+  assert.equal(all('a[download]').length,2)
+  await click('.config .csvOpen')
+  assert.equal(all('.csvDialog tbody tr').length,all('.materials tbody tr').length)
+  assert.equal(all('.csvDialog thead th').length,16)
+  if(k==='nest'){
+   await choose('.csvTools .picker','0')
+   await input('.csvTools input','M02')
+   assert.equal(all('.csvDialog tbody tr').length,1)
+   assert.equal($('.csvDialog a').download,'nest-v0.24.csv')
+   await click('.csvTools button:not(.picker)')
+   const sort='.csvDialog th:nth-child(7)'
+   for(const direction of ['ascending','descending','none']){
+    await click(sort+' button')
+    assert.equal($(sort).getAttribute('aria-sort'),direction)
+   }
+  }
   assert.equal(all('a[download]').length,3)
   for(const a of all('a[download]')){
    if(a.getAttribute('href')==='LICENSE'){assert.equal(a.download,'LICENSE');continue}
@@ -136,6 +159,7 @@ async function input(s,value){
    assert(fs.existsSync('dist/'+path.slice('/open-PNW-wasabi/'.length)))
    assert(path.includes('/'+k+'.'))
   }
+  await click('.csvDialog .close')
  }
  for(const lang of ['ja','en','zh']){
   await choose('.language',lang)
@@ -145,6 +169,8 @@ async function input(s,value){
   await click('nav [data-tab=home]')
   assert.equal($('#gallery sup').textContent,'95')
   assert.match($('.intro h1').textContent,{zh:/山葵庭院/,ja:/わさび/,en:/wasabi garden/}[lang])
+  assert.equal(all('.milestones li').length,4)
+  assert.equal(all('.milestones [aria-current]').length,1)
   assert.equal(all('.changeLog li').length,2)
   await click('.changeLog .row a')
   assert.equal($('main h1').textContent,{en:'Changelog',zh:'更新记录',ja:'更新履歴'}[lang])
@@ -157,7 +183,8 @@ async function input(s,value){
   await click('nav [data-tab=iot]')
   assert.equal($('main h1').textContent,{en:'IoT project status',zh:'IoT 项目进度',ja:'IoT プロジェクトの進捗'}[lang])
   assert.match($('.iotStatus p').textContent,/61/)
-  assert.equal(all('.iotStatus li').length,3)
+  assert.equal(all('.iotStatus section li').length,3)
+  assert.match($('.milestones [aria-current]').textContent,/v0.27/)
   assert.equal(all('.monitorCompare tbody tr').length,3)
   await click('.architecture button:last-child')
   assert.match($('.protection').textContent,/H13.*H14.*M03/s)
@@ -168,12 +195,15 @@ async function input(s,value){
   assert($('.manualCare'))
   assert.equal(all('.architecture button[aria-pressed=true]').length,1)
   assert.equal($('time').dateTime,'2027-01-01')
-  const monitor=$('.monitorList a')
+  await click('.monitorList .csvOpen')
+  assert.equal(all('.csvDialog tbody tr').length,8)
+  const monitor=$('.csvDialog a')
   assert.equal(monitor.download,'monitor-v0.27.csv')
   const data=decodeURIComponent(monitor.href.split(',')[1]).trim().split('\r\n')
   assert.equal(data.length,9)
   assert.match(data[4],/MSE18B20D.*"2","6"/)
   assert.match(data[8],/H15.*"0","1"/)
+  await click('.csvDialog .close')
   await input('#gallery input','SHT40')
   assert.equal(all('.iotPart').length,1)
   assert.match($('.iotPart').textContent,{zh:/湿度/,en:/humidity/,ja:/湿度/}[lang])

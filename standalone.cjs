@@ -44,6 +44,8 @@ const w=dom.window
 w.Blob=Blob
 w.atob=atob
 w.scrollTo=()=>{}
+w.HTMLDialogElement.prototype.showModal=function(){this.open=true}
+w.HTMLDialogElement.prototype.close=function(){this.open=false}
 w.ResizeObserver=class{observe(){}disconnect(){}}
 w.HTMLCanvasElement.prototype.getContext=()=>({})
 w.URL.createObjectURL=blob=>{const url='blob:local/'+blobs.size;blobs.set(url,blob);return url}
@@ -52,6 +54,9 @@ require('node:vm').runInContext(code,dom.getInternalVMContext())
  for(const key of ['dry','garden','nest','shopS','shopH','lean','twin']){
   w.location.hash='#pod/'+key
   await new Promise(done=>setTimeout(done,180))
+  w.document.querySelector('.csvOpen').click()
+  await new Promise(done=>setTimeout(done,100))
+  assert.equal(w.document.querySelectorAll('.csvDialog tbody tr').length,w.document.querySelectorAll('.materials tbody tr').length)
   const links=w.document.querySelectorAll('a[download]')
   
   assert.equal(links.length,3)

@@ -1,3 +1,5 @@
+import Timeline from './Timeline.jsx'
+import CsvPreview from './CsvPreview.jsx'
 import Picker from './Select.jsx'
 import parts from './parts.json'
 import strings from "./translations.json"
@@ -43,10 +45,12 @@ function Model({d,mini=false,focus,isolate}){
   </div></>}
  </div>
 }
-function Download({file,design,format,children,...props}){
+function Download({file,design,format,children,focusId,...props}){
+ const t=useT()
  const name=design?design.key+'-v'+design.v+'.'+format:file
  if(design)file=(format==='step'?'cad/':'bom/')+design.key+'.'+format
  const url=typeof embeddedFile==='function'?embeddedFile(file):file
+ if(format==='csv')return <CsvPreview key={file} {...{file,name,url,focusId,t}}/>
  return <a key={file} {...props} href={url} download={name} title={name}>{children}</a>
 }
 function DesignSwitch({d,choose,shown,clear}){
@@ -105,7 +109,7 @@ function Compare({d}){
    {designs.filter(other=>other!==(i?base:d)).map(other=><option key={other.key} value={other.key}>{t(other.name)} · v{other.v}</option>)}
   </Picker>
   <Model key={x.key} d={x}/><p>{t(x.note)}</p>
-  <div className="fileLinks"><Download design={x} format="step">{t('整机')} STEP ↓</Download><Download design={x} format="csv">{t('清单')} CSV ↓</Download></div>
+  <div className="fileLinks"><Download design={x} format="step">{t('整机')} STEP ↓</Download><Download design={x} format="csv"/></div>
  </section>)}</div>
  <div className="scroll"><table><thead><tr><th>{t('部件')}</th><th>{t('基准')} USD</th><th>{t('当前')} USD</th><th>{t('当前')} − {t('基准')}</th></tr></thead><tbody>
  {[...groups,'合计'].map(g=>{
@@ -198,7 +202,7 @@ function PartDetail({p,close,openRow,entry:initial}){
  <p><Badge state={mesh?'待验证':'设计中'}/> {t(mesh?'模型为装配示意，尺寸与安装仍待验证。':'清单已列出，暂无独立几何。')}</p>
  <div className="row"><b>{r.qty} {r.unit==='条'?t('根'):t(r.unit)}</b><b>{usd(+r.USD)} · {t(grades[r.basis])}</b></div>
  <p>{t('价格依据')} · {r.as_of}</p>
- <div className="fileLinks"><Download design={d} format="step">{t('整机')} STEP ↓</Download><Download design={d} format="csv">{t('清单')} CSV ↓</Download></div>
+ <div className="fileLinks"><Download design={d} format="step">{t('整机')} STEP ↓</Download><Download design={d} format="csv" focusId={p.id}/></div>
  <button className="black" onClick={()=>openRow(d,r)}>{t('在整机中查看')} ↗</button>
  <a href={r.url||'https://www.google.com/search?q='+encodeURIComponent(t(r.item))} target="_blank" rel="noreferrer">{t(r.url?(r.basis==='E'?'询价参考':'供应商'):'搜索材料')} ↗</a></div></div>
  <h3>{t('移装候选')}</h3>
@@ -275,12 +279,32 @@ function Gallery({openRow,iot=false}){
  {!iot&&found.length>limit&&<button className="black more" onClick={()=>more(n=>n+12)}>{t('显示更多')}　＋</button>}
  {selected&&<PartDetail {...selected} close={()=>pick(null)} openRow={openRow}/>}</section></>
 }
-function Progress(){
+const sharedBoard=['current','2027-01-01','设计评审','共用监测板设计','两套固件编译通过']
+const milestones={
+ home:[
+  ['done','2026-12-31','已发布','整机设计公开','7 套模型和物料清单'],
+  sharedBoard,
+  ['next',null,'待验证','实物装配与排水','架体与水路'],
+  ['future',null,'未开始','实机联网测试','仍需现场验证']
+ ],
+ iot:[
+  ['done','2026-12-31','v0.25','折弯水培架','双路循环方案'],
+  ['done','2027-01-01','v0.26','双盆离线回放','合成数据与故障场景'],
+  ['current',sharedBoard[1],'v0.27',sharedBoard[3],sharedBoard[4]],
+  ['next',null,'下一步','台架测试','供电、探头与本地记录']
+ ]
+}
+function Progress({project='home'}){
  const t=useT()
- return <section className="progress">{[['已完成','整机模型与清单'],['设计中','部件与接口设计'],['待验证','实物装配与排水'],['未开始','实机联网测试']].map(([s,k])=><div key={k}><Badge state={s}/><h3>{t(k)}</h3></div>)}</section>
+ const steps=milestones[project].map(([phase,day,status,title,description])=>({
+  phase,date:day&&<UpdateDate day={day}/>,status:t(status),
+  title:t(title),description:t(description)
+ }))
+ return <Timeline label={t(project==='home'?'项目里程碑':'监测系统进度')} steps={steps}/>
 }
 // Newest first. Dates refer to the public release or test in Pacific time.
 const updates=[
+ ['2027-01-01','home','首页与 IoT 页新增进度时间线。CSV 可先搜索、排序，再选择下载原件。'],
  ['2027-01-01','iot','IoT 页新增可切换的土培和水培架构图，展示监测、记录与独立水泵保护的关系。'],
  ['2027-01-01','iot','v0.27 共用监测板新增土培和水培配置对照及部件清单。两套固件已编译，尚未上板。'],
  ['2027-01-01','iot','v0.26 统一双盆离线回放记录，覆盖土培巡检和双路水培故障。回放使用合成数据。'],
@@ -340,7 +364,7 @@ function MonitorList({items,expanded}){
  const csv=allRows.map(row=>row.map(cell=>'"'+String(cell).replaceAll('"','""')+'"').join(',')).join('\r\n')
 
  return <div className="monitorList">
-   <a download="monitor-v0.27.csv" href={'data:text/csv;charset=utf-8,%EF%BB%BF'+encodeURIComponent(csv)}>v0.27 · CSV ↓</a>
+   <CsvPreview name="monitor-v0.27.csv" rows={allRows} t={t} url={'data:text/csv;charset=utf-8,%EF%BB%BF'+encodeURIComponent(csv)}/>
    <details open={expanded}><summary>v0.27 · {t('监测部件清单')} · {items.length}</summary><table>
     <thead><tr>{rows[0].map(x=><th key={x}>{x}</th>)}</tr></thead>
     <tbody>{rows.slice(1).map(([id,name,a,b])=><tr key={id}><td>{id}</td><td>{name}</td><td>{a}</td><td>{b}</td></tr>)}</tbody>
@@ -393,6 +417,7 @@ function IoT({d}){
  return <div className="iotStatus">
   <div className="row"><h1>{t('IoT 项目进度')}</h1><small>{t('最近更新')} <UpdateDate day="2027-01-01"/></small></div>
   <p>{t('两套固件已编译，61 项离线软件测试通过。尚未上板，供电和传感器待实测。')}</p>
+  <Progress project="iot"/>
   <Architecture d={d}/>
   <section><h2>{t('下一步')}</h2><ol>
    <li>{t('核对外部电源的电压范围，测试主备供电切换。')}</li>
@@ -448,7 +473,7 @@ function App(){
  <div className="titlebar"><h1>{t(d.name)} <em>v{d.v}</em></h1><small>{t(d.mode)}　/　{t('双盆')}　/　{t('试制前设计')}</small></div>
  <div className="config"><input type="search" aria-label={t('搜索全部设计')} placeholder={t('搜索设计、部件、型号')} value={q} onChange={e=>refine(e.target.value,part)}/>
  <Picker aria-label={t('部件分类')} value={part} onValueChange={next=>refine(q,next)}><option value="">{t('全部部件')}</option>{groups.map(g=><option key={g} value={g}>{t(g)}</option>)}</Picker>
- <a href={link('plants',d)}>{t('种苗采购')} ↗</a><Download id="cad" design={d} format="step">{t('下载')} STEP ↓</Download><Download design={d} format="csv">{t('清单')} CSV ↓</Download><a href={link('feedback',d)}>{t('反馈此设计')} ↗</a></div>
+ <a href={link('plants',d)}>{t('种苗采购')} ↗</a><Download id="cad" design={d} format="step">{t('下载')} STEP ↓</Download><Download design={d} format="csv"/><a href={link('feedback',d)}>{t('反馈此设计')} ↗</a></div>
  {rows.length?<><Summary d={d} part={part} setPart={t=>refine(q,t)} focus={rows.length===1?rows[0].id:''}/><Materials key={d.key} d={d} rows={rows}/></>:
  <div className="tools">{t('当前筛选没有匹配物料。')}<button onClick={clear}>{t('清除筛选')}</button></div>}
  </>}

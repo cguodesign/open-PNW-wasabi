@@ -1494,5 +1494,105 @@
   "IoT 页新增可切换的土培和水培架构图，展示监测、记录与独立水泵保护的关系。": {
     "en": "Switch between soil and hydroponic diagrams to see how monitoring, local logging and independent pump protection fit together.",
     "ja": "IoTページで土耕・水耕の構成図を切り替え、監視・記録と独立したポンプ保護の関係を確認できます。"
+  },
+  "预览 CSV": {
+    "en": "Preview CSV",
+    "ja": "CSV をプレビュー"
+  },
+  "下载原件": {
+    "en": "Download original",
+    "ja": "原本をダウンロード"
+  },
+  "搜索表中内容": {
+    "en": "Search this table",
+    "ja": "表内を検索"
+  },
+  "搜索范围": {
+    "en": "Search in",
+    "ja": "検索範囲"
+  },
+  "所有列": {
+    "en": "All columns",
+    "ja": "すべての列"
+  },
+  "重置": {
+    "en": "Reset",
+    "ja": "リセット"
+  },
+  "项目里程碑": {
+    "en": "Project milestones",
+    "ja": "プロジェクトの進捗"
+  },
+  "监测系统进度": {
+    "en": "Monitoring milestones",
+    "ja": "監視システムの進捗"
+  },
+  "整机设计公开": {
+    "en": "Rack designs published",
+    "ja": "架台設計を公開"
+  },
+  "7 套模型和物料清单": {
+    "en": "7 models and materials lists",
+    "ja": "モデルと部品表を7組公開"
+  },
+  "共用监测板设计": {
+    "en": "Shared monitoring board",
+    "ja": "共通監視基板の設計"
+  },
+  "两套固件编译通过": {
+    "en": "Both firmware builds compiled",
+    "ja": "両ファームウェアのビルド完了"
+  },
+  "台架测试": {
+    "en": "Bench tests",
+    "ja": "ベンチ試験"
+  },
+  "供电、探头与本地记录": {
+    "en": "Power, probes and local logs",
+    "ja": "電源・プローブ・記録"
+  },
+  "折弯水培架": {
+    "en": "Folded hydroponic rack",
+    "ja": "曲げ加工式の水耕架台"
+  },
+  "双路循环方案": {
+    "en": "Two independent water loops",
+    "ja": "独立した2系統の循環"
+  },
+  "双盆离线回放": {
+    "en": "Two-pot offline replay",
+    "ja": "2鉢のオフライン再生"
+  },
+  "合成数据与故障场景": {
+    "en": "Synthetic readings and fault scenarios",
+    "ja": "模擬データと故障シナリオ"
+  },
+  "设计评审": {
+    "en": "Design review",
+    "ja": "設計レビュー"
+  },
+  "已发布": {
+    "en": "Published",
+    "ja": "公開済み"
+  },
+  "已编译": {
+    "en": "Compiled",
+    "ja": "ビルド済み"
+  },
+  "架体与水路": {
+    "en": "Frame and plumbing",
+    "ja": "架台と配管"
+  },
+  "仍需现场验证": {
+    "en": "Field checks pending",
+    "ja": "現地検証待ち"
+  },
+  "当前位置": {
+    "en": "Current stage",
+    "ja": "現在の段階"
+  },
+  "首页与 IoT 页新增进度时间线。CSV 可先搜索、排序，再选择下载原件。": {
+    "en": "Follow project and IoT milestones on the new timelines. Preview, search and sort CSV files before downloading originals.",
+    "ja": "ホームとIoTに進捗タイムラインを追加しました。CSVの原本を保存する前に検索と並べ替えができます。"
   }
 }
