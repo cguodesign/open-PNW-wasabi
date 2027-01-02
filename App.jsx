@@ -281,6 +281,7 @@ function Progress(){
 }
 // Newest first. Dates refer to the public release or test in Pacific time.
 const updates=[
+ ['2027-01-01','iot','IoT 页新增可切换的土培和水培架构图，展示监测、记录与独立水泵保护的关系。'],
  ['2027-01-01','iot','v0.27 共用监测板新增土培和水培配置对照及部件清单。两套固件已编译，尚未上板。'],
  ['2027-01-01','iot','v0.26 统一双盆离线回放记录，覆盖土培巡检和双路水培故障。回放使用合成数据。'],
  ['2027-01-01','home','首页和各页页脚新增更新记录入口，方便按日期查看全站变化。'],
@@ -346,13 +347,53 @@ function MonitorList({items,expanded}){
    </table></details>
   </div>
 }
-function IoT(){
+function FlowArrow(){
+ return <svg className="flowArrow" viewBox="0 0 40 16" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M0 8H38M31 1L38 8L31 15"/></svg>
+}
+function Architecture({d}){
+ const t=useT()
+ const [mode,setMode]=useState(d.mode)
+ const hydro=mode===modes[1]
+ return <>
+  <figure className="architecture">
+   <figcaption><h2>v0.27 · {t('监测架构')}</h2>
+    <div role="group" aria-label={t('切换图中的种植方式')}>{modes.map(m=><button key={m} aria-pressed={mode===m} onClick={()=>setMode(m)}>{t(m)}</button>)}</div>
+   </figcaption>
+   <div aria-live="polite" aria-atomic="true">
+    <div className="dataFlow">
+     <div><small>01　/　{t('测量')}</small>
+      <span><code>M02</code> SHT40 · {t('冠层温湿度')}</span>
+      <span><code>M04</code> {t('两盆根温')}</span>
+      {hydro&&<span><code>M04</code> {t('四处管壁温度')}</span>}
+     </div>
+     <FlowArrow/>
+     <div className="monitorNode"><small>02　/　{t('共用监测板')}</small><b>XIAO ESP32C3</b>
+      <span>{hydro?t('约每 5 秒采样'):t('每 5 分钟左右唤醒采样')}</span><code>M03 + M05</code>
+     </div>
+     <FlowArrow/>
+     <div><small>03　/　{t('本地记录')}</small><b>1 MiB · {t('板载存储')}</b><span>{t('记录采样时间与读数，无需联网。')}</span>
+      {hydro&&<span>{t('启动、状态变化及每 5 分钟写入一次。')}</span>}
+     </div>
+    </div>
+    {hydro?<div className="protection">
+     <div><b>H13 · {t('独立水泵保护')}</b><FlowArrow/><b>H14 · {t('只读状态摘要')}</b><FlowArrow/><b>M03 · {t('监测板输入')}</b></div>
+     <p>{t('监测板无权启动或复位水泵。H14 状态解析尚未验证，默认关闭。')}</p>
+    </div>:<p className="manualCare">{t('人工检查和浇水。系统不测土壤湿度，也不控制水泵。')}</p>}
+   </div>
+  </figure>
+  <table className="monitorCompare" aria-label={t('配置对照')}>
+   <thead><tr><th scope="col">{t('配置对照')}</th>{modes.map(m=><th key={m} scope="col">{t(m)}</th>)}</tr></thead>
+   <tbody>{[[t('采样间隔'),t('约 5 分钟'),t('约 5 秒')],[t('供电'),t('3 节 AA 电池'),t('独立 5 V 电源，3 节 AA 电池仅为监测备电')],[t('温度探头'),t('2 支根温探头'),t('2 支根温探头和 4 支管壁探头，无法直接测量水温或流量')]].map(([label,soil,water])=>
+    <tr key={label}><th scope="row">{label}</th><td>{soil}</td><td>{water}</td></tr>)}</tbody>
+  </table>
+ </>
+}
+function IoT({d}){
  const t=useT()
  return <div className="iotStatus">
   <div className="row"><h1>{t('IoT 项目进度')}</h1><small>{t('最近更新')} <UpdateDate day="2027-01-01"/></small></div>
-  <section><h2>{t('v0.27 共用监测板')}</h2><div><p>{t('土培和水培两套固件均已编译，尚未上板。61 项离线软件测试通过，供电和传感器仍待实测。')}</p><p>{t('共用 XIAO ESP32C3、SHT40 和两支根温探头。监测板只记录数据，不控制水泵，也不联网。')}</p></div></section>
-  <section><h2>{t('土培')} · v0.27</h2><p>{t('约每 5 分钟唤醒一次。由 3 节 AA 电池供电，人工检查和浇水，不测土壤湿度。')}</p></section>
-  <section><h2>{t('水培')} · v0.27</h2><p>{t('约每 5 秒采样。独立 5 V 供电，3 节 AA 电池仅为监测备电。另有 4 支探头测管壁温度，无法直接测量水温或流量。')}</p></section>
+  <p>{t('两套固件已编译，61 项离线软件测试通过。尚未上板，供电和传感器待实测。')}</p>
+  <Architecture d={d}/>
   <section><h2>{t('下一步')}</h2><ol>
    <li>{t('核对外部电源的电压范围，测试主备供电切换。')}</li>
    <li>{t('用模拟信号核对 H14 只读接口，确认它与 H13 水泵保护相互独立。')}</li>
@@ -403,7 +444,7 @@ function App(){
  {contact.repo&&<a className="db" href={contact.repo} target="_blank" rel="noreferrer">GitHub ↗</a>}</header>
  {page==='home'?<main className="landing"><Home {...{d,openRow}}/><SiteFooter d={d}/></main>:<div className={'reading '+page}>
  <main>{page==='pod'?<DesignSwitch {...{d,choose,shown,clear}}/>:<small id="kicker">WASABI POD　 /　 PACIFIC NORTHWEST</small>}
- {page==='updates'?<Updates d={d}/>:page==='iot'?<><IoT/><Gallery iot openRow={openRow}/></>:page==='plants'?<Plants/>:page==='research'?<Research/>:page==='feedback'?<Feedback key={d.key} d={d}/>:page==='compare'?<Compare d={d}/>:<>
+ {page==='updates'?<Updates d={d}/>:page==='iot'?<><IoT d={d}/><Gallery iot openRow={openRow}/></>:page==='plants'?<Plants/>:page==='research'?<Research/>:page==='feedback'?<Feedback key={d.key} d={d}/>:page==='compare'?<Compare d={d}/>:<>
  <div className="titlebar"><h1>{t(d.name)} <em>v{d.v}</em></h1><small>{t(d.mode)}　/　{t('双盆')}　/　{t('试制前设计')}</small></div>
  <div className="config"><input type="search" aria-label={t('搜索全部设计')} placeholder={t('搜索设计、部件、型号')} value={q} onChange={e=>refine(e.target.value,part)}/>
  <Picker aria-label={t('部件分类')} value={part} onValueChange={next=>refine(q,next)}><option value="">{t('全部部件')}</option>{groups.map(g=><option key={g} value={g}>{t(g)}</option>)}</Picker>

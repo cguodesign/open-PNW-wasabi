@@ -265,3 +265,39 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px}
 .monitorList table{margin-top:20px}
 .monitorList summary{font-weight:600}
 @media(max-width:540px){.monitorList a{display:block;float:none;margin-bottom:8px}}
+
+/* v0.27 data flow */
+.iotStatus>.row{margin-bottom:10px}
+.iotStatus>p{max-width:none}
+.architecture{margin:26px 0;background:#f1f5ef;border:1px solid #dce6da;border-radius:18px;padding:clamp(16px,2.5vw,36px)}
+.architecture figcaption{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-bottom:24px}
+.architecture [role=group]{display:flex;background:#e0e9de;border-radius:26px;padding:4px;max-width:100%}
+.architecture button{padding:8px clamp(10px,1.5vw,22px);color:#325845;font-weight:600;border-radius:22px}
+.architecture button[aria-pressed=true]{color:white;background:#215c43}
+.architecture button:last-child[aria-pressed=true]{background:#1d6170}
+.dataFlow,.protection>div{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) 6% minmax(0,1fr) 6% minmax(0,1fr)}
+.dataFlow>div{align-self:stretch;display:flex;flex-direction:column;justify-content:center;gap:10px;border-radius:12px;background:white;border:1px solid #dce6da;padding:clamp(14px,1.6vw,26px);font-size:15px;line-height:1.45;overflow-wrap:anywhere}
+.dataFlow small{color:#39634a;font-weight:600}
+.dataFlow b{font-size:clamp(17px,1.4vw,22px);letter-spacing:-.02em}
+.dataFlow code{font-size:13px;color:#37614a}
+.dataFlow .monitorNode{background:#184c39;color:white;border-color:#184c39}
+.monitorNode small,.monitorNode code{color:#d8f5b0}
+.flowArrow{width:72%;max-width:48px;justify-self:center;color:#537963}
+.protection,.manualCare{border-top:1px solid #d2dfd0;margin-top:22px;padding-top:18px}
+.protection b{color:#1d6170;text-align:center}
+.protection .flowArrow{color:#59848b}
+.architecture p{max-width:none;text-align:center;font-size:14px;color:#45594c}
+.protection p{margin-top:12px}
+.monitorCompare{table-layout:fixed;font-size:15px;margin:0 0 24px}
+.monitorCompare :is(th,td){position:static;white-space:normal;min-width:0;overflow-wrap:anywhere;padding:14px 12px;vertical-align:top}
+.monitorCompare th:first-child{width:24%}
+.monitorCompare tbody th{background:white;border-top:1px solid var(--rule)}
+@media(max-width:800px){
+ .dataFlow,.protection>div{grid-template-columns:1fr}
+ .flowArrow{transform:rotate(90deg);width:24px;margin:11px 0}
+ .architecture figcaption{margin-bottom:16px}
+ .architecture p,.protection b{text-align:left}
+ .monitorCompare{font-size:13px}
+ .monitorCompare :is(th,td){padding:10px 5px}
+ .monitorCompare th:first-child{width:28%}
+}

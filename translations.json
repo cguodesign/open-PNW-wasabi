@@ -1374,5 +1374,125 @@
   "独立 5 V 适配器与进线": {
     "en": "Dedicated 5 V adapter and cable",
     "ja": "専用5 Vアダプターとケーブル"
+  },
+  "监测架构": {
+    "en": "Monitoring architecture",
+    "ja": "監視システム構成"
+  },
+  "两套固件已编译，61 项离线软件测试通过。尚未上板，供电和传感器待实测。": {
+    "en": "Both firmware builds compiled and 61 offline software tests passed. Board, power and sensor tests are still pending.",
+    "ja": "両ファームウェアのビルドとオフラインテスト61件が完了しました。実機・電源・センサーは未検証です。"
+  },
+  "测量": {
+    "en": "Sensors",
+    "ja": "センサー"
+  },
+  "冠层温湿度": {
+    "en": "Canopy temperature and humidity",
+    "ja": "葉の周りの温湿度"
+  },
+  "两盆根温": {
+    "en": "Root temperature in both pots",
+    "ja": "2鉢の根域温度"
+  },
+  "四处管壁温度": {
+    "en": "Four pipe surface temperatures",
+    "ja": "配管表面の温度4点"
+  },
+  "共用监测板": {
+    "en": "Shared monitoring board",
+    "ja": "共通監視基板"
+  },
+  "每 5 分钟左右唤醒采样": {
+    "en": "Wakes about every 5 minutes",
+    "ja": "約5分ごとに起動・測定"
+  },
+  "约每 5 秒采样": {
+    "en": "Samples about every 5 seconds",
+    "ja": "約5秒ごとに測定"
+  },
+  "本地记录": {
+    "en": "Local log",
+    "ja": "ローカル記録"
+  },
+  "板载存储": {
+    "en": "Onboard storage",
+    "ja": "基板内ストレージ"
+  },
+  "记录采样时间与读数，无需联网。": {
+    "en": "Stores timestamps and readings offline.",
+    "ja": "測定時刻と測定値をオフラインで保存します。"
+  },
+  "启动、状态变化及每 5 分钟写入一次。": {
+    "en": "Writes on startup, on status changes and every 5 minutes.",
+    "ja": "起動時、状態変化時、5分ごとに保存します。"
+  },
+  "独立水泵保护": {
+    "en": "Independent pump protection",
+    "ja": "独立したポンプ保護"
+  },
+  "只读状态摘要": {
+    "en": "Read-only status summary",
+    "ja": "状態の読み取り専用出力"
+  },
+  "监测板无权启动或复位水泵。H14 状态解析尚未验证，默认关闭。": {
+    "en": "The board cannot start or reset pumps. H14 status decoding is unverified and disabled by default.",
+    "ja": "監視基板からポンプの起動やリセットはできません。H14の状態解析は未検証で、初期設定では無効です。"
+  },
+  "人工检查和浇水。系统不测土壤湿度，也不控制水泵。": {
+    "en": "Check the pots and water by hand. The system has no soil moisture sensor or pump control.",
+    "ja": "鉢の点検と水やりは手動です。土壌水分の測定やポンプ制御は行いません。"
+  },
+  "供电": {
+    "en": "Power",
+    "ja": "電源"
+  },
+  "3 节 AA 电池": {
+    "en": "3 AA cells",
+    "ja": "単3電池3本"
+  },
+  "独立 5 V 电源，3 节 AA 电池仅为监测备电": {
+    "en": "Dedicated 5 V supply with 3 AA cells for monitoring backup only",
+    "ja": "専用5 V電源。単3電池3本は監視用の予備"
+  },
+  "温度探头": {
+    "en": "Temperature probes",
+    "ja": "温度プローブ"
+  },
+  "2 支根温探头": {
+    "en": "2 root probes",
+    "ja": "根域2本"
+  },
+  "2 支根温探头和 4 支管壁探头，无法直接测量水温或流量": {
+    "en": "2 root and 4 pipe probes. No direct water temperature or flow readings",
+    "ja": "根域2本と配管表面4本。水温や流量の直接測定は不可"
+  },
+  "采样间隔": {
+    "en": "Sampling interval",
+    "ja": "測定間隔"
+  },
+  "约 5 分钟": {
+    "en": "About 5 minutes",
+    "ja": "約5分"
+  },
+  "约 5 秒": {
+    "en": "About 5 seconds",
+    "ja": "約5秒"
+  },
+  "配置对照": {
+    "en": "Configuration comparison",
+    "ja": "構成の比較"
+  },
+  "切换图中的种植方式": {
+    "en": "Change growing method in the diagram",
+    "ja": "図の栽培方式を切り替え"
+  },
+  "监测板输入": {
+    "en": "Monitor input",
+    "ja": "監視基板の入力"
+  },
+  "IoT 页新增可切换的土培和水培架构图，展示监测、记录与独立水泵保护的关系。": {
+    "en": "Switch between soil and hydroponic diagrams to see how monitoring, local logging and independent pump protection fit together.",
+    "ja": "IoTページで土耕・水耕の構成図を切り替え、監視・記録と独立したポンプ保護の関係を確認できます。"
   }
 }
